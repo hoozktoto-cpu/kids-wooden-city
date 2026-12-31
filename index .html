@@ -738,7 +738,7 @@
             <span class="text-wood-300">•</span>
             <a href="https://www.facebook.com/share/1FZncU8Msp/?mibextid=wwXIfr" target="_blank" class="text-wood-700 hover:text-blue-600 font-bold text-xs transition">فيسبوك</a>
             <span class="text-wood-300">•</span>
-            <a href="https://wa.me/970515645320" target="_blank" class="text-wood-700 hover:text-sage-700 font-bold text-xs transition">واتساب</a>
+            <a href="https://wa.me/972515645320" target="_blank" class="text-wood-700 hover:text-sage-700 font-bold text-xs transition">واتساب</a>
         </div>
         <div class="text-wood-700 text-xs">عزون - قضاء قلقيلية، فلسطين • واتساب: 0515645320</div>
     </footer>
@@ -747,8 +747,8 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
 
     <script>
-        const WHATSAPP_NUMBER = "970515645320";
-        const REVIEWS_SCRIPT_URL = ""; // ضع رابط Google Apps Script هنا عند تفعيله
+        const WHATSAPP_NUMBER = "972515645320";
+        const REVIEWS_SCRIPT_URL = "PASTE_WEB_APP_URL_HERE"; // ضع رابط Google Apps Script هنا لتحديث الآراء تلقائياً للجميع
         function waUrl(msg) { return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`; }
         document.getElementById("header-wa").href = waUrl("مرحباً kids wooden city، أود الاستفسار عن المنتجات.");
         document.getElementById("review-wa-btn").href = waUrl("مرحباً kids wooden city، حابب أضيف تقييمي ورأيي في شغلكم:");
@@ -963,13 +963,41 @@
             `).join("");
         }
 
-        function loadLocalReviews() {
+        const BASE_REVIEWS = [...REVIEWS];
+
+        function escapeHtml(str) {
+            return String(str || "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
+        }
+
+        async function loadRemoteReviews() {
             try {
                 const saved = JSON.parse(localStorage.getItem("kwc_reviews_local") || "null");
-                if (Array.isArray(saved) && saved.length > REVIEWS.length) {
+                if (Array.isArray(saved) && saved.length > BASE_REVIEWS.length) {
                     REVIEWS = saved;
                 }
             } catch (e) {}
+
+            renderReviews();
+
+            if (!REVIEWS_SCRIPT_URL || REVIEWS_SCRIPT_URL.includes("PASTE_WEB_APP_URL_HERE")) {
+                return;
+            }
+
+            try {
+                const res = await fetch(REVIEWS_SCRIPT_URL, { cache: "no-store" });
+                const remote = await res.json();
+                if (Array.isArray(remote) && remote.length) {
+                    REVIEWS = [...remote, ...BASE_REVIEWS];
+                    localStorage.setItem("kwc_reviews_local", JSON.stringify(REVIEWS));
+                    renderReviews();
+                }
+            } catch (e) {
+                console.warn("Could not load remote reviews:", e);
+            }
         }
 
         function renderReviews() {
@@ -979,11 +1007,11 @@
                 return `
                 <div class="review-chip flex-shrink-0 w-36 sm:w-40 h-28 rounded-2xl bg-white/45 backdrop-blur-md border border-cream-200 p-3 text-right flex flex-col justify-between gap-1.5 shadow-sm cursor-pointer relative overflow-hidden transition-all duration-300 ease-out hover:w-72 sm:hover:w-80 hover:h-auto hover:min-h-[190px] hover:p-5 hover:shadow-2xl hover:border-amberwarm-500 hover:z-30 mx-1" tabindex="0">
                     <div class="flex items-center justify-between gap-1">
-                        <span class="font-extrabold text-xs text-wood-900 truncate">${r.name}</span>
+                        <span class="font-extrabold text-xs text-wood-900 truncate">${escapeHtml(r.name)}</span>
                         <span class="text-amberwarm-500 text-[10px] tracking-tight flex-shrink-0">${stars}</span>
                     </div>
-                    <p class="review-text text-[11px] text-wood-700 leading-relaxed line-clamp-2 transition-all duration-300">"${r.text}"</p>
-                    <div class="text-[10px] text-sage-700 font-bold truncate">${r.city}</div>
+                    <p class="review-text text-[11px] text-wood-700 leading-relaxed line-clamp-2 transition-all duration-300">"${escapeHtml(r.text)}"</p>
+                    <div class="text-[10px] text-sage-700 font-bold truncate">${escapeHtml(r.city)}</div>
                 </div>`;
             }).join("");
         }
@@ -1014,7 +1042,7 @@
             localStorage.setItem("kwc_reviews_local", JSON.stringify(REVIEWS));
             renderReviews();
 
-            if (REVIEWS_SCRIPT_URL) {
+            if (REVIEWS_SCRIPT_URL && !REVIEWS_SCRIPT_URL.includes("PASTE_WEB_APP_URL_HERE")) {
                 try {
                     await fetch(REVIEWS_SCRIPT_URL, {
                         method: "POST",
@@ -1022,6 +1050,7 @@
                         headers: { "Content-Type": "application/json" },
                         body: JSON.stringify(newRev)
                     });
+                    setTimeout(() => loadRemoteReviews(), 1500);
                 } catch (e) {}
             }
 
@@ -1353,7 +1382,7 @@
         }
 
         renderInstallations();
-        loadLocalReviews();
+        loadRemoteReviews();
         renderReviews();
         renderFilters();
         renderGrid();
