@@ -1,0 +1,1411 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>kids wooden city | ألعاب وأثاث خشبي مونتيسوري</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { cairo: ['Cairo', 'sans-serif'] },
+                    colors: {
+                        cream: { 50: '#FDFBF7', 100: '#F7F1E8', 200: '#EDE2D2' },
+                        wood: {
+                            50: '#FAF7F2', 100: '#F2ECE1', 200: '#E5D8C3', 300: '#D1BC9B',
+                            500: '#9A7B52', 600: '#7D603D', 700: '#61482C', 800: '#45321E', 900: '#2E2113',
+                        },
+                        sage: {
+                            50: '#F2F5F1', 100: '#E1E9DE', 500: '#6B8265', 600: '#5F7848', 700: '#4A6136',
+                        },
+                        amberwarm: {
+                            500: '#E5953B', 600: '#D17F26'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Cairo', sans-serif;
+            color: #2E2113;
+            background-color: #FDFBF7;
+            background-image: radial-gradient(circle at 15% 10%, rgba(229, 149, 59, 0.06), transparent 40%),
+                              radial-gradient(circle at 85% 30%, rgba(95, 120, 72, 0.06), transparent 42%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .soft-card {
+            background: rgba(255, 255, 255, 0.52);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.72);
+            box-shadow: 0 8px 28px rgba(46, 33, 19, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.78);
+            transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.38s ease, border-color 0.38s ease, background-color 0.38s ease;
+            will-change: transform;
+        }
+        .soft-card:hover {
+            background: rgba(255, 255, 255, 0.68);
+            transform: translateY(-6px);
+            box-shadow: 0 18px 38px rgba(46, 33, 19, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+            border-color: rgba(255, 255, 255, 0.92);
+        }
+        .soft-card img.zoom-img {
+            transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: transform;
+        }
+        .soft-card:hover img.zoom-img {
+            transform: scale(1.06);
+        }
+
+        .product-overlay-btn {
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity 0.3s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .soft-card:hover .product-overlay-btn {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .gallery-track {
+            -webkit-overflow-scrolling: touch;
+            scroll-snap-type: x mandatory;
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .review-chip:hover .review-text,
+        .review-chip:focus-visible .review-text {
+            display: block;
+            -webkit-line-clamp: unset;
+            font-size: 0.875rem;
+            color: #2E2113;
+        }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        .section-bg-montessori {
+            background-image: linear-gradient(180deg, rgba(253,251,247,0.94) 0%, rgba(242,245,241,0.92) 100%),
+                              radial-gradient(circle at 12% 20%, rgba(154,123,82,0.12), transparent 45%),
+                              radial-gradient(circle at 88% 80%, rgba(95,120,72,0.12), transparent 45%);
+        }
+        .section-bg-installations {
+            background-image: linear-gradient(180deg, rgba(253,251,247,0.96) 0%, rgba(247,241,232,0.90) 100%),
+                              repeating-linear-gradient(90deg, rgba(154,123,82,0.03) 0px, rgba(154,123,82,0.03) 1px, transparent 1px, transparent 28px);
+        }
+        .section-bg-wood {
+            background-image: linear-gradient(135deg, rgba(250,247,242,0.96) 0%, rgba(237,226,210,0.65) 100%);
+        }
+        .section-bg-reviews {
+            background-image: linear-gradient(180deg, rgba(253,251,247,0.95) 0%, rgba(242,245,241,0.85) 100%),
+                              radial-gradient(circle at 80% 15%, rgba(229,149,59,0.09), transparent 45%);
+        }
+        .section-bg-catalog {
+            background-image: linear-gradient(180deg, rgba(253,251,247,0.97) 0%, rgba(247,241,232,0.85) 100%);
+        }
+
+        .hero-orb {
+            will-change: transform;
+            pointer-events: none;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            .soft-card, .soft-card img.zoom-img, .product-overlay-btn {
+                transition: none !important;
+            }
+            .soft-card:hover { transform: none !important; }
+            .soft-card:hover img.zoom-img { transform: none !important; }
+        }
+            @keyframes floatMontessori {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(2deg); }
+        }
+        @keyframes floatMontessoriSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(8px) rotate(-2.5deg); }
+        }
+        .montessori-float-1 { animation: floatMontessori 5.2s ease-in-out infinite; }
+        .montessori-float-2 { animation: floatMontessoriSlow 6.4s ease-in-out infinite; }
+    </style>
+    <script>
+        function handleImgFallback(img) {
+            if (img.dataset.fallbackDone === "1") return;
+
+            const rawSrc = img.dataset.origSrc || img.getAttribute("src") || "";
+            img.dataset.origSrc = rawSrc;
+
+            const step = parseInt(img.dataset.step || "0", 10);
+            const clean = rawSrc.split("?")[0];
+            const noExt = clean.replace(/\.(jpg|jpeg|png|webp)$/i, "");
+            const swappedFolder = clean.includes("/bods/")
+                ? clean.replace("/bods/", "/beds/")
+                : clean.includes("/beds/")
+                    ? clean.replace("/beds/", "/bods/")
+                    : null;
+
+            const extraAlts = (img.dataset.alts || "")
+                .split(",")
+                .map(s => s.trim())
+                .filter(Boolean);
+
+            const variants = [
+                `${noExt}.jpeg`,
+                `${noExt}.jpg`,
+                `${noExt}.png`,
+                `${noExt}.webp`,
+                swappedFolder,
+                swappedFolder ? swappedFolder.replace(/\.(jpg|jpeg|png|webp)$/i, ".jpeg") : null,
+                swappedFolder ? swappedFolder.replace(/\.(jpg|jpeg|png|webp)$/i, ".jpg") : null,
+                ...extraAlts
+            ].filter(v => v && v !== rawSrc);
+
+            const uniqueVariants = [...new Set(variants)];
+
+            if (step < uniqueVariants.length) {
+                img.dataset.step = String(step + 1);
+                img.src = uniqueVariants[step];
+                return;
+            }
+
+            img.dataset.fallbackDone = "1";
+            img.removeAttribute("onerror");
+            img.style.display = "none";
+            if (img.parentElement && !img.parentElement.querySelector(".img-missing-note")) {
+                const note = document.createElement("span");
+                note.className = "img-missing-note text-[11px] font-bold text-wood-600 text-center px-2";
+                note.textContent = "تحقق من اسم الملف: " + rawSrc;
+                img.parentElement.appendChild(note);
+            }
+        }
+
+    </script>
+</head>
+<body class="antialiased">
+
+    <!-- الهيدر العلوي -->
+    <header class="sticky top-0 z-40 bg-cream-50/75 backdrop-blur-xl border-b border-cream-200/80 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-20 gap-3">
+            <a href="#" onclick="showHome(); return false;" class="flex items-center gap-3 group">
+                <div class="w-12 h-12 rounded-2xl bg-[#D0DCE2] p-1 border border-cream-200 shadow-sm flex items-center justify-center overflow-hidden flex-shrink-0 transition group-hover:scale-105">
+                    <img src="images/logo.jpg" onerror="handleImgFallback(this)" alt="kids wooden city" class="w-full h-full object-contain">
+                </div>
+                <div class="hidden sm:block">
+                    <div class="text-lg font-extrabold text-wood-900 leading-tight">kids wooden city</div>
+                    <div class="text-[11px] font-semibold text-wood-600">عزون - قضاء قلقيلية</div>
+                </div>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-6 text-sm font-bold text-wood-800">
+                <a href="#" onclick="showHome(); return false;" class="hover:text-amberwarm-500 transition relative pb-1 border-b-2 border-amberwarm-500">الرئيسية</a>
+                <a href="#" onclick="openCategory('الكل'); return false;" class="hover:text-sage-600 transition">المنتجات</a>
+                <a href="#montessori-section" onclick="navigateToAnchor('#montessori-section'); return false;" class="hover:text-sage-600 transition">مونتيسوري</a>
+                <a href="#installations-section" onclick="navigateToAnchor('#installations-section'); return false;" class="hover:text-sage-600 transition">أعمالنا</a>
+
+            </nav>
+
+            <div class="flex items-center gap-2.5">
+                <button onclick="showOrderPage()" class="relative px-4 py-2.5 rounded-full bg-cream-100 hover:bg-cream-200 text-wood-900 text-sm font-bold border border-cream-200 transition flex items-center gap-2">
+                    <span>قائمة الطلب</span>
+                    <span id="cart-badge" class="inline-flex items-center justify-center min-w-[22px] h-[22px] px-1.5 rounded-full bg-amberwarm-500 text-white text-xs font-extrabold">0</span>
+                </button>
+                <a id="header-wa" href="#" target="_blank" class="hidden sm:inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-sage-600 hover:bg-sage-700 text-white text-sm font-bold shadow-md transition hover:-translate-y-0.5">
+                    <span>تواصل واتساب</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 1. الواجهة الرئيسية -->
+    <section id="home-view" class="page-view">
+
+        <!-- قسم الهيرو الرئيسي -->
+        <div class="relative bg-gradient-to-b from-cream-100 to-cream-50 overflow-hidden border-b border-cream-200/70">
+            <!-- خلفية صورة 123 على كامل واجهة الهيرو (أوضح وأغمق) -->
+            <img src="images/123.jpeg" data-alts="images/123.jpg,123.jpeg,123.jpg" onerror="handleImgFallback(this)" alt="خلفية بيئة مونتيسوري" class="absolute inset-0 w-full h-full object-cover object-center opacity-65 brightness-72 contrast-115 pointer-events-none select-none">
+            <div class="absolute inset-0 bg-gradient-to-b from-wood-900/45 via-wood-900/25 to-cream-50/75 pointer-events-none"></div>
+            <div class="hero-orb absolute -top-20 -right-20 w-72 h-72 rounded-full bg-amberwarm-500/10 blur-3xl"></div>
+            <div class="hero-orb absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-sage-500/10 blur-3xl"></div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20 relative z-10">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+                    <div class="lg:col-span-6 text-right space-y-5 z-10">
+                        <div class="hero-stagger inline-flex items-center gap-3 px-4 py-1.5 rounded-full bg-wood-900/80 text-cream-50 text-xs sm:text-sm font-extrabold tracking-wide shadow-md">
+                            <span class="w-6 h-[3px] bg-amberwarm-500 rounded-full inline-block"></span>
+                            <span>لعب • تعلّم • نمو</span>
+                        </div>
+
+                        <h1 class="hero-stagger text-4xl sm:text-5xl lg:text-[54px] font-black text-wood-900 leading-[1.6] tracking-normal space-y-2 drop-shadow-[0_2px_10px_rgba(255,255,255,0.92)]">
+                            <span class="block mb-2">ألعاب خشبية</span>
+                            <span class="block text-wood-800 font-extrabold">لطفولة أجمل</span>
+                        </h1>
+
+                        <p class="hero-stagger text-base sm:text-lg font-bold text-wood-900 leading-relaxed max-w-xl bg-white/45 backdrop-blur-md rounded-2xl px-4 py-3 border border-cream-200/80 shadow-sm">
+                            منتجات خشبية طبيعية مستوحاة من منهج مونتيسوري، مصمّمة لتطوير مهارات الطفل، خياله، وثقته بنفسه.
+                        </p>
+
+                        <div class="hero-stagger pt-1 flex flex-wrap items-center gap-3">
+                            <button onclick="openCategory('الكل')" class="px-7 py-3.5 rounded-full bg-amberwarm-500 hover:bg-amberwarm-600 text-white font-extrabold text-sm sm:text-base shadow-lg transition hover:-translate-y-1 flex items-center gap-2">
+                                <span>تصفّح المجموعة</span>
+                                <span>←</span>
+                            </button>
+                            <button onclick="openCategory('أثاث مونتيسوري')" class="px-6 py-3.5 rounded-full bg-white hover:bg-cream-100 text-wood-900 font-bold text-sm sm:text-base border border-cream-200 shadow-sm transition">
+                                أثاث مونتيسوري
+                            </button>
+                        </div>
+
+
+                    </div>
+
+                    <div class="lg:col-span-6 hero-media parallax-item" data-parallax-y="32">
+                        <div class="relative rounded-[2rem] overflow-hidden bg-white p-2 sm:p-3 shadow-2xl border border-cream-200">
+                            <video autoplay loop muted playsinline controls class="w-full h-[300px] sm:h-[440px] lg:h-[520px] object-cover rounded-[1.5rem] block">
+                                <source src="images/intro.mp4" type="video/mp4">
+                                متصفحك لا يدعم تشغيل الفيديو.
+                            </video>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- شريط المميزات -->
+        <div class="bg-cream-50/70 backdrop-blur-md border-b border-cream-200/80">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7">
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center stagger-group">
+                    <div class="stagger-item flex items-center justify-center gap-3">
+                        <div class="w-11 h-11 rounded-2xl bg-sage-50 text-sage-600 flex items-center justify-center text-2xl">🌿</div>
+                        <div class="text-right">
+                            <div class="font-extrabold text-sm text-wood-900">خشب بتولا طبيعي</div>
+                            <div class="text-[11px] text-wood-600">جودة عالية 100%</div>
+                        </div>
+                    </div>
+                    <div class="stagger-item flex items-center justify-center gap-3 md:border-r border-cream-200">
+                        <div class="w-11 h-11 rounded-2xl bg-sage-50 text-sage-600 flex items-center justify-center text-2xl">🛡️</div>
+                        <div class="text-right">
+                            <div class="font-extrabold text-sm text-wood-900">آمن للأطفال</div>
+                            <div class="text-[11px] text-wood-600">حواف ناعمة ومدروسة</div>
+                        </div>
+                    </div>
+                    <div class="stagger-item flex items-center justify-center gap-3 md:border-r border-cream-200">
+                        <div class="w-11 h-11 rounded-2xl bg-sage-50 text-sage-600 flex items-center justify-center text-2xl">🧩</div>
+                        <div class="text-right">
+                            <div class="font-extrabold text-sm text-wood-900">تصميم مونتيسوري</div>
+                            <div class="text-[11px] text-wood-600">ينمّي المهارات</div>
+                        </div>
+                    </div>
+                    <div class="stagger-item flex items-center justify-center gap-3 md:border-r border-cream-200">
+                        <div class="w-11 h-11 rounded-2xl bg-sage-50 text-sage-600 flex items-center justify-center text-2xl">🤍</div>
+                        <div class="text-right">
+                            <div class="font-extrabold text-sm text-wood-900">صُنع بحب</div>
+                            <div class="text-[11px] text-wood-600">إتقان في كل تفصيل</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- شبكة الأقسام (Bento Grid) -->
+        <div id="categories-bento-section" class="relative overflow-hidden border-b border-cream-200/80 py-14">
+            <img src="images/132.jpg" data-alts="images/132.jpeg,images/132.png,images/132.webp,132.jpg,132.jpeg" onerror="handleImgFallback(this)" alt="خلفية الأقسام" class="absolute inset-0 w-full h-full object-cover object-center opacity-60 brightness-72 contrast-115 pointer-events-none select-none">
+            <div class="absolute inset-0 bg-gradient-to-b from-wood-900/35 via-wood-900/22 to-cream-50/60 backdrop-blur-[1.5px] pointer-events-none"></div>
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 stagger-group">
+                <button onclick="openGalleryView(27)" class="stagger-item soft-card rounded-3xl p-6 text-right flex flex-col justify-between min-h-[420px] md:min-h-[480px] group cursor-pointer overflow-hidden relative">
+                    <div class="z-10">
+                        <h3 class="text-2xl font-extrabold text-wood-900">الحركة واللعب</h3>
+                        <p class="text-xs font-bold text-wood-600 mt-1">أركان النينجا والتسلق • 35 تصميماً</p>
+                        <p class="text-[11px] font-bold text-sage-700 mt-0.5">550 ₪/م² (حسب الطول والعرض والارتفاع)</p>
+                        <span class="inline-block text-sm font-bold text-wood-800 mt-2 group-hover:translate-x-[-4px] transition">اكتشف المزيد ←</span>
+                    </div>
+                    <div class="mt-4 flex-1 flex items-center justify-center bg-white/25 backdrop-blur-sm border border-white/40 rounded-2xl p-3 overflow-hidden relative">
+                        <img src="images/play-corners/1.jpg" onerror="handleImgFallback(this)" alt="الحركة واللعب" class="zoom-img max-h-72 w-full object-contain">
+                        <span class="product-overlay-btn absolute bottom-3 left-3 px-4 py-1.5 rounded-full bg-wood-900/85 text-white text-xs font-bold shadow">مشاهدة التفاصيل</span>
+                    </div>
+                </button>
+
+                <div class="stagger-item flex flex-col gap-6">
+                    <button onclick="openCategory('الألواح التعليمية')" class="soft-card rounded-3xl p-5 text-right flex items-center justify-between gap-4 flex-1 group cursor-pointer overflow-hidden relative">
+                        <div class="flex-1">
+                            <h3 class="text-xl font-extrabold text-wood-900">ألواح مونتيسوري</h3>
+                            <p class="text-xs text-wood-600 mt-1">10 ألواح • 120×60 سم</p>
+                            <p class="text-[11px] font-bold text-sage-700 mt-0.5">396 ₪ للقطعة</p>
+                            <span class="inline-block text-xs font-bold text-wood-800 mt-2 group-hover:translate-x-[-4px] transition">استعراض ←</span>
+                        </div>
+                        <div class="w-32 h-32 rounded-2xl bg-white/25 backdrop-blur-sm border border-white/40 p-2 flex items-center justify-center overflow-hidden flex-shrink-0">
+                            <img src="images/لوح الحروف.jpg" onerror="handleImgFallback(this)" alt="ألواح مونتيسوري" class="zoom-img max-h-full max-w-full object-contain">
+                        </div>
+                    </button>
+
+                    <button onclick="openGalleryView(25)" class="soft-card rounded-3xl p-5 text-right flex items-center justify-between gap-4 flex-1 group cursor-pointer overflow-hidden relative">
+                        <div class="flex-1">
+                            <h3 class="text-xl font-extrabold text-wood-900">غرف نوم الأطفال</h3>
+                            <p class="text-xs text-wood-600 mt-1">20 صورة وتصميم</p>
+                            <span class="inline-block text-xs font-bold text-wood-800 mt-2 group-hover:translate-x-[-4px] transition">استعراض ←</span>
+                        </div>
+                        <div class="w-32 h-32 rounded-2xl bg-white/25 backdrop-blur-sm border border-white/40 p-2 flex items-center justify-center overflow-hidden flex-shrink-0">
+                            <img src="images/bedrooms/1.jpg" onerror="handleImgFallback(this)" alt="غرف نوم الأطفال" class="zoom-img max-h-full max-w-full object-contain">
+                        </div>
+                    </button>
+                </div>
+
+                <button onclick="openGalleryView(28)" class="stagger-item soft-card rounded-3xl p-6 text-right flex flex-col justify-between min-h-[420px] md:min-h-[480px] group cursor-pointer overflow-hidden relative">
+                    <div class="z-10">
+                        <h3 class="text-2xl font-extrabold text-wood-900">اللعب الإبداعي</h3>
+                        <p class="text-xs font-bold text-wood-600 mt-1">تجهيزات الروضات والحضانات • 24 تصميماً</p>
+                        <span class="inline-block text-sm font-bold text-wood-800 mt-2 group-hover:translate-x-[-4px] transition">اكتشف المزيد ←</span>
+                    </div>
+                    <div class="mt-4 flex-1 flex items-center justify-center bg-white/25 backdrop-blur-sm border border-white/40 rounded-2xl p-3 overflow-hidden relative">
+                        <img src="images/kindergartens/1.jpg" onerror="handleImgFallback(this)" alt="تجهيزات الروضات والحضانات" class="zoom-img max-h-72 w-full object-contain">
+                        <span class="product-overlay-btn absolute bottom-3 left-3 px-4 py-1.5 rounded-full bg-wood-900/85 text-white text-xs font-bold shadow">مشاهدة التفاصيل</span>
+                    </div>
+                </button>
+            </div>
+
+            <!-- صف الأقسام الإضافية -->
+            <div class="grid grid-cols-2 lg:grid-cols-7 gap-4 mt-6 stagger-group">
+                <button onclick="openCategory('أثاث مونتيسوري')" class="stagger-item soft-card rounded-2xl p-4 text-right group cursor-pointer">
+                    <div class="h-24 bg-white/25 backdrop-blur-sm border border-white/40 rounded-xl p-2 flex items-center justify-center mb-3 overflow-hidden">
+                        <img src="images/montessori/1 (16).jpeg" onerror="handleImgFallback(this)" class="zoom-img max-h-full object-contain">
+                    </div>
+                    <div class="font-extrabold text-sm text-wood-900">أثاث مونتيسوري</div>
+                    <div class="text-[11px] text-sage-700 font-bold">26 قطعة</div>
+                </button>
+
+                <button onclick="openCategory('التخوت والأسرّة')" class="stagger-item soft-card rounded-2xl p-4 text-right group cursor-pointer">
+                    <div class="h-24 bg-white/25 backdrop-blur-sm border border-white/40 rounded-xl p-2 flex items-center justify-center mb-3 overflow-hidden">
+                        <img id="beds-cat-thumb" src="images/beds/2.jpg" data-alts="images/beds/2.jpeg,images/bods/2.jpeg,images/bods/2.jpg,images/beds/1.jpg,images/beds/3.jpg,images/beds/4.jpg,images/beds/5.jpg,images/beds/6.jpg,images/beds/7.jpg" onerror="handleImgFallback(this)" alt="التخوت والأسرّة" class="zoom-img max-h-full object-contain">
+                    </div>
+                    <div class="font-extrabold text-sm text-wood-900">التخوت والأسرّة</div>
+                    <div class="text-[11px] text-sage-700 font-bold">7 موديلات</div>
+                </button>
+
+                <button onclick="openCategory('ألعاب وتجهيزات حتى 7 سنوات')" class="stagger-item soft-card rounded-2xl p-4 text-right group cursor-pointer">
+                    <div class="h-24 bg-white/25 backdrop-blur-sm border border-white/40 rounded-xl p-2 flex items-center justify-center mb-3 overflow-hidden">
+                        <img src="images/kids-under-7/1 (1).jpg" onerror="handleImgFallback(this)" class="zoom-img max-h-full object-contain">
+                    </div>
+                    <div class="font-extrabold text-sm text-wood-900">حتى 7 سنوات</div>
+                    <div class="text-[11px] text-sage-700 font-bold">7 قطع مسعّرة</div>
+                </button>
+
+                <button onclick="openCategory('السلالم والشبكات')" class="stagger-item soft-card rounded-2xl p-4 text-right group cursor-pointer">
+                    <div class="h-24 bg-white/25 backdrop-blur-sm border border-white/40 rounded-xl p-2 flex items-center justify-center mb-3 overflow-hidden">
+                        <img src="images/6.jpg" onerror="handleImgFallback(this)" class="zoom-img max-h-full object-contain">
+                    </div>
+                    <div class="font-extrabold text-sm text-wood-900">السلالم والشبكات</div>
+                    <div class="text-[11px] text-sage-700 font-bold">4 قطع • 726 ₪</div>
+                </button>
+
+                <button onclick="openCategory('ألواح التسلق')" class="stagger-item soft-card rounded-2xl p-4 text-right group cursor-pointer">
+                    <div class="h-24 bg-white/25 backdrop-blur-sm border border-white/40 rounded-xl p-2 flex items-center justify-center mb-3 overflow-hidden">
+                        <img src="images/1.jpg" onerror="handleImgFallback(this)" class="zoom-img max-h-full object-contain">
+                    </div>
+                    <div class="font-extrabold text-sm text-wood-900">ألواح التسلق</div>
+                    <div class="text-[11px] text-sage-700 font-bold">4 قطع • 726 ₪</div>
+                </button>
+
+                <button onclick="openCategory('المراجيح والأثاث')" class="stagger-item soft-card rounded-2xl p-4 text-right group cursor-pointer">
+                    <div class="h-24 bg-white/25 backdrop-blur-sm border border-white/40 rounded-xl p-2 flex items-center justify-center mb-3 overflow-hidden">
+                        <img src="images/10.jpg" onerror="handleImgFallback(this)" class="zoom-img max-h-full object-contain">
+                    </div>
+                    <div class="font-extrabold text-sm text-wood-900">المراجيح والأثاث</div>
+                    <div class="text-[11px] text-sage-700 font-bold">6 قطع</div>
+                </button>
+
+                <button onclick="openCategory('الكل')" class="stagger-item col-span-2 lg:col-span-1 rounded-2xl p-4 text-right bg-wood-900/75 backdrop-blur-md border border-white/40 hover:bg-wood-900/90 text-white shadow-lg transition hover:-translate-y-1 flex flex-col justify-between cursor-pointer">
+                    <span class="text-2xl">✨</span>
+                    <div>
+                        <div class="font-extrabold text-base">كل المنتجات</div>
+                        <div class="text-xs text-wood-200">69 منتج كامل ←</div>
+                    </div>
+                </button>
+            </div>
+            </div>
+        </div>
+
+        <!-- قسم منهج مونتيسوري -->
+        <div id="montessori-section" class="relative section-bg-montessori border-y border-cream-200/80 py-14 sm:py-16 overflow-hidden">
+            <img src="images/132.jpg" data-alts="images/132.jpeg,images/132.png,images/132.webp,132.jpg,132.jpeg" onerror="handleImgFallback(this)" alt="خلفية مونتيسوري 132" class="absolute inset-0 w-full h-full object-cover object-center opacity-62 brightness-72 contrast-115 pointer-events-none select-none">
+            <div class="absolute inset-0 bg-gradient-to-b from-wood-900/42 via-wood-900/28 to-cream-50/62 backdrop-blur-[2px] pointer-events-none"></div>
+            <div class="hero-orb absolute -top-16 -left-16 w-64 h-64 rounded-full bg-sage-500/10 blur-3xl"></div>
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+                    <div class="reveal-section text-right space-y-4 bg-white/55 backdrop-blur-md border border-white/70 rounded-3xl p-6 sm:p-7 shadow-lg">
+                        <div class="flex items-center gap-3 text-xs font-extrabold text-wood-700">
+                            <span class="w-8 h-[3px] bg-amberwarm-500 rounded-full inline-block"></span>
+                            <span>منهج مونتيسوري</span>
+                        </div>
+                        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black text-wood-900 leading-tight">
+                            العب. استكشف. تعلّم.
+                        </h2>
+                        <p class="text-base text-wood-700 leading-relaxed max-w-lg">
+                            منتجاتنا الخشبية بتدعم فلسفة مونتيسوري — بتساعد الأطفال يبنوا الاستقلالية والثقة بالنفس من خلال اللعب الحركي والحسي المباشر.
+                        </p>
+                        <div class="pt-2">
+                            <button onclick="openCategory('أثاث مونتيسوري')" class="px-7 py-3.5 rounded-full bg-sage-600 hover:bg-sage-700 text-white font-bold text-sm shadow-md transition hover:-translate-y-0.5">
+                                اكتشف أثاث مونتيسوري ←
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="parallax-item flex justify-center" data-parallax-y="-28">
+                        <div class="w-full max-w-md aspect-[4/3] rounded-[2.5rem] soft-card p-4 overflow-hidden flex items-center justify-center">
+                            <img src="images/لوح العداد.jpg" onerror="handleImgFallback(this)" alt="ألعاب مونتيسوري" class="w-full h-full object-contain hover:scale-105 transition duration-500">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- قسم أعمالنا المركّبة عند الزبائن -->
+        <div id="installations-section" class="relative section-bg-installations rounded-[2.5rem] border border-cream-200/80 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 my-10 py-12 overflow-hidden reveal-section">
+            <img src="images/3332.jpg" data-alts="images/3332.jpeg,images/3332.png,images/3332.webp,3332.jpg,3332.jpeg" onerror="handleImgFallback(this)" alt="خلفية أعمالنا المركّبة 3332" class="absolute inset-0 w-full h-full object-cover object-center opacity-58 brightness-70 contrast-115 pointer-events-none select-none">
+            <div class="absolute inset-0 bg-gradient-to-b from-wood-900/35 via-wood-900/25 to-cream-50/70 backdrop-blur-[2px] pointer-events-none"></div>
+            <div class="relative z-10">
+            <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
+                <div>
+                    <span class="inline-block px-4 py-1 rounded-full bg-sage-50 text-sage-700 border border-sage-100 text-xs font-bold mb-2">من أرض الواقع</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-wood-900">أعمالنا المركّبة عند الزبائن</h2>
+                    <p class="text-xs sm:text-sm text-wood-700 mt-1">اسحب يميناً ويساراً باللمس أو الماوس، واضغط على أي صورة لتكبيرها</p>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="scrollCarousel(1)" class="w-11 h-11 rounded-full soft-card hover:bg-cream-100 text-wood-900 font-extrabold text-lg flex items-center justify-center" aria-label="السابق">→</button>
+                    <button onclick="scrollCarousel(-1)" class="w-11 h-11 rounded-full soft-card hover:bg-cream-100 text-wood-900 font-extrabold text-lg flex items-center justify-center" aria-label="التالي">←</button>
+                </div>
+            </div>
+
+            <div id="installations-carousel" class="gallery-track flex gap-5 overflow-x-auto scroll-smooth no-scrollbar pb-4 pt-1 px-1 cursor-grab active:cursor-grabbing"></div>
+            </div>
+        </div>
+
+        <!-- أنواع الخشب -->
+        <div id="wood-types-section" class="relative section-bg-wood rounded-[2.5rem] border border-cream-200/80 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 p-6 sm:p-10 mb-10 overflow-hidden reveal-section">
+            <img src="images/3214.jpg" data-alts="images/3214.jpeg,images/3214.png,images/3214.webp,3214.jpg,3214.jpeg" onerror="handleImgFallback(this)" alt="خلفية أنواع الخشب 3214" class="absolute inset-0 w-full h-full object-cover object-center opacity-58 brightness-70 contrast-115 pointer-events-none select-none">
+            <div class="absolute inset-0 bg-gradient-to-b from-wood-900/35 via-wood-900/25 to-cream-50/70 backdrop-blur-[2px] pointer-events-none"></div>
+            <div class="relative z-10">
+            <div class="mb-5">
+                <span class="inline-block px-3 py-1 rounded-full bg-sage-50 text-sage-700 border border-sage-100 text-xs font-bold mb-1">خامات طبيعية</span>
+                <h2 class="text-xl sm:text-2xl font-extrabold text-wood-900">أنواع الخشب</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <div class="soft-card rounded-3xl p-5 border-2 border-sage-600/40 bg-sage-50/40 text-right flex flex-col gap-3">
+                    <div class="flex items-center gap-3">
+                        <img src="data:image/svg+xml;utf8,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2772%27 height=%2772%27 viewBox=%270 0 72 72%27%3E%3Crect width=%2772%27 height=%2772%27 rx=%2716%27 fill=%27%23EFE5D3%27/%3E%3Cpath d=%27M8 22 Q36 18 64 24 M8 36 Q36 42 64 34 M8 50 Q36 46 64 52%27 stroke=%27%23C8B08C%27 stroke-width=%272.5%27 fill=%27none%27/%3E%3C/svg%3E" alt="خشب البتولا" class="w-14 h-14 rounded-2xl border border-cream-200 flex-shrink-0 object-cover">
+                        <div class="flex-1">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="font-extrabold text-wood-900 text-sm">1. خشب البتولا (بيرش)</span>
+                                <span class="text-[10px] font-bold bg-sage-600 text-white px-2 py-0.5 rounded-full">الأساسي</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-xs text-wood-700 leading-relaxed">الخيار الأساسي في تصنيع الأثاث والألعاب؛ ناعم، متين، وثابت مع قص CNC دقيق وحواف آمنة.</p>
+                </div>
+
+                <div class="soft-card rounded-3xl p-5 text-right flex flex-col gap-3">
+                    <div class="flex items-center gap-3">
+                        <img src="data:image/svg+xml;utf8,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2772%27 height=%2772%27 viewBox=%270 0 72 72%27%3E%3Crect width=%2772%27 height=%2772%27 rx=%2716%27 fill=%27%23E5CEAA%27/%3E%3Cpath d=%27M10 18 L62 22 M10 32 L62 29 M10 46 L62 49 M10 58 L62 55%27 stroke=%27%23B89668%27 stroke-width=%272%27 fill=%27none%27/%3E%3C/svg%3E" alt="خشب السويد" class="w-14 h-14 rounded-2xl border border-cream-200 flex-shrink-0 object-cover">
+                        <div class="flex-1">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="font-extrabold text-wood-900 text-sm">2. خشب السويد</span>
+                                <span class="text-[10px] font-bold bg-cream-200 text-wood-800 px-2 py-0.5 rounded-full">خفيف وعملي</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-xs text-wood-700 leading-relaxed">خشب طبيعي خفيف الوزن وسهل التشكيل، مناسب لهياكل وتفاصيل مختارة حسب الحاجة.</p>
+                </div>
+
+                <div class="soft-card rounded-3xl p-5 text-right flex flex-col gap-3">
+                    <div class="flex items-center gap-3">
+                        <img src="data:image/svg+xml;utf8,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2772%27 height=%2772%27 viewBox=%270 0 72 72%27%3E%3Crect width=%2772%27 height=%2772%27 rx=%2716%27 fill=%27%23D3B38C%27/%3E%3Cpath d=%27M8 20 Q36 28 64 19 M8 38 Q36 31 64 40 M8 54 Q36 60 64 52%27 stroke=%27%239E7B54%27 stroke-width=%272.5%27 fill=%27none%27/%3E%3C/svg%3E" alt="خشب الزان" class="w-14 h-14 rounded-2xl border border-cream-200 flex-shrink-0 object-cover">
+                        <div class="flex-1">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="font-extrabold text-wood-900 text-sm">3. خشب الزان</span>
+                                <span class="text-[10px] font-bold bg-cream-200 text-wood-800 px-2 py-0.5 rounded-full">صلب</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-xs text-wood-700 leading-relaxed">خشب قاسٍ وثقيل يُستخدم في أجزاء محددة تتطلب صلابة عالية، ولا يُعتمد كخيار أساسي لألعاب الأطفال.</p>
+                </div>
+            </div>
+            </div>
+        </div>
+
+        <!-- شريط آراء الزبائن -->
+        <div id="reviews-section" class="relative section-bg-reviews rounded-[2.5rem] border border-cream-200/80 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 p-6 sm:p-10 mb-14 overflow-hidden reveal-section">
+            <img src="images/554.jpg" data-alts="images/554.jpeg,images/554.png,images/554.webp,554.jpg,554.jpeg" onerror="handleImgFallback(this)" alt="خلفية آراء الزبائن 554" class="absolute inset-0 w-full h-full object-cover object-center opacity-58 brightness-70 contrast-115 pointer-events-none select-none">
+            <div class="absolute inset-0 bg-gradient-to-b from-wood-900/35 via-wood-900/25 to-cream-50/70 backdrop-blur-[2px] pointer-events-none"></div>
+            <div class="relative z-10">
+            <div class="flex flex-wrap items-end justify-between gap-4 mb-4">
+                <div>
+                    <span class="inline-block px-3 py-1 rounded-full bg-sage-50 text-sage-700 border border-sage-100 text-xs font-bold mb-1">ثقة عملائنا</span>
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-wood-900">آراء الزبائن</h2>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button onclick="openReviewModal()" class="px-5 py-2.5 rounded-full bg-amberwarm-500 hover:bg-amberwarm-600 text-white text-xs sm:text-sm font-bold shadow-sm transition">
+                        ✍️ اكتب رأيك الآن
+                    </button>
+                    <a id="review-wa-btn" href="#" target="_blank" class="px-4 py-2.5 rounded-full bg-sage-600 hover:bg-sage-700 text-white text-xs sm:text-sm font-bold shadow-sm transition">
+                        واتساب
+                    </a>
+                </div>
+            </div>
+            <div id="reviews-grid" class="flex gap-5 overflow-x-auto no-scrollbar py-4 px-2 items-stretch"></div>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- 2. صفحة الكتالوج واختيار القطع -->
+    <main id="catalog-view" class="page-view hidden section-bg-catalog">
+        <section class="py-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-wrap items-center justify-between gap-4 mb-6 soft-card rounded-2xl p-4">
+                <button onclick="showHome()" class="px-5 py-2.5 rounded-full bg-wood-800 hover:bg-wood-900 text-white text-sm font-bold transition">
+                    → الواجهة الرئيسية
+                </button>
+                <h2 id="catalog-heading" class="text-xl sm:text-2xl font-extrabold text-wood-900">كل المنتجات (69 منتج)</h2>
+                <button onclick="showOrderPage()" class="px-5 py-2.5 rounded-full bg-sage-600 hover:bg-sage-700 text-white text-sm font-bold transition">
+                    قائمة الطلب (<span id="catalog-cart-count">0</span>)
+                </button>
+            </div>
+
+            <!-- شريط البحث والفلترة والترتيب -->
+            <div class="soft-card rounded-2xl p-4 mb-6 flex flex-col md:flex-row items-stretch md:items-center gap-3">
+                <input id="catalog-search" type="text" oninput="renderGrid()" placeholder="ابحث باسم المنتج أو الوصف أو القسم..." class="flex-1 p-3 rounded-xl border border-cream-200 bg-cream-50 text-sm outline-none focus:border-sage-600">
+                <label class="flex items-center gap-2 text-xs font-bold text-wood-800 px-3 py-2 rounded-xl bg-cream-50 border border-cream-200 cursor-pointer whitespace-nowrap">
+                    <input id="priced-only-toggle" type="checkbox" onchange="renderGrid()" class="accent-sage-600 w-4 h-4">
+                    <span>القطع المسعّرة فقط</span>
+                </label>
+                <select id="catalog-sort" onchange="renderGrid()" class="p-3 rounded-xl border border-cream-200 bg-cream-50 text-sm font-bold text-wood-800">
+                    <option value="default">الترتيب الافتراضي</option>
+                    <option value="price-asc">السعر: من الأقل للأعلى</option>
+                    <option value="price-desc">السعر: من الأعلى للأقل</option>
+                </select>
+            </div>
+
+            <div id="filters" class="flex flex-wrap justify-center gap-2 mb-8"></div>
+            <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+        </section>
+    </main>
+
+    <!-- 3. صفحة قائمة الطلب المستقلة -->
+    <section id="order-view" class="page-view hidden py-10 max-w-4xl mx-auto px-4 sm:px-6">
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-6 soft-card rounded-2xl p-4">
+            <button onclick="openCategory(activeCat)" class="px-5 py-2.5 rounded-full bg-wood-800 hover:bg-wood-900 text-white text-sm font-bold">
+                → متابعة اختيار القطع
+            </button>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-wood-900">قائمة الطلب</h2>
+            <button onclick="clearAllPieces()" class="px-4 py-2 rounded-full bg-red-50 hover:bg-red-100 text-red-600 text-xs font-bold border border-red-200">
+                إفراغ القائمة
+            </button>
+        </div>
+
+        <div class="soft-card rounded-3xl p-6 sm:p-8 space-y-6">
+            <div>
+                <h3 class="text-base font-extrabold text-wood-900 mb-3">القطع المختارة في قائمة الطلب:</h3>
+                <div id="order-items-list" class="space-y-2.5"></div>
+            </div>
+
+            <hr class="border-cream-200">
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div>
+                    <label class="block text-sm font-bold text-wood-800 mb-1.5">لون الخشب الأساسي</label>
+                    <select id="woodColor" class="w-full p-3 rounded-xl border border-cream-200 bg-cream-50">
+                        <option value="خشب بتولا طبيعي">خشب بتولا طبيعي</option>
+                        <option value="أبيض">أبيض</option>
+                        <option value="بيج دافئ">بيج دافئ</option>
+                        <option value="رمادي فاتح">رمادي فاتح</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-bold text-wood-800 mb-1.5">لون العصي والدرجات</label>
+                    <select id="rungsColor" class="w-full p-3 rounded-xl border border-cream-200 bg-cream-50">
+                        <option value="خشب طبيعي">خشب طبيعي</option>
+                        <option value="ألوان باستيل">ألوان باستيل</option>
+                        <option value="قوس قزح">قوس قزح</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-bold text-wood-800 mb-1.5">لون الفرشة الأرضية</label>
+                    <select id="matColor" class="w-full p-3 rounded-xl border border-cream-200 bg-cream-50">
+                        <option value="بدون فرشة">بدون فرشة</option>
+                        <option value="رمادي">رمادي</option>
+                        <option value="بيج">بيج</option>
+                        <option value="أزرق باستيل">أزرق باستيل</option>
+                        <option value="أخضر مريمي">أخضر مريمي</option>
+                        <option value="وردي باستيل">وردي باستيل</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-sm font-bold text-wood-800 mb-1.5">مساحة الحائط / الغرفة (اختياري)</label>
+                    <input id="roomSize" type="text" placeholder="مثلاً: عرض 2.5 متر × ارتفاع 2.4 متر" class="w-full p-3 rounded-xl border border-cream-200 bg-cream-50">
+                </div>
+                <div>
+                    <label class="block text-sm font-bold text-wood-800 mb-1.5">ملاحظات إضافية (اختياري)</label>
+                    <input id="notes" type="text" placeholder="أي تفاصيل أو طلب خاص..." class="w-full p-3 rounded-xl border border-cream-200 bg-cream-50">
+                </div>
+            </div>
+
+            <div class="space-y-3">
+                <button onclick="sendDesignToWhatsApp()" class="w-full py-4 rounded-full bg-sage-600 hover:bg-sage-700 text-white font-extrabold text-base shadow-lg transition hover:-translate-y-0.5">
+                    أرسل قائمة الطلب عبر واتساب (0515645320)
+                </button>
+                <button type="button" onclick="copyOrderSummary()" class="w-full py-3 rounded-full bg-cream-100 hover:bg-cream-200 text-wood-900 font-bold text-sm border border-cream-200 transition">
+                    📋 نسخ ملخص الطلب
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. صفحة المعرض الكاملة -->
+    <section id="gallery-view" class="page-view hidden min-h-screen py-8 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-wrap items-center justify-between gap-4 mb-6 soft-card p-4 sm:p-6 rounded-2xl">
+                <button onclick="closeGalleryView()" class="px-5 py-2.5 rounded-full bg-wood-800 hover:bg-wood-900 text-white text-sm font-bold">
+                    → الرجوع إلى الكتالوج
+                </button>
+                <div class="text-center flex-1">
+                    <span id="gv-cat" class="text-xs font-bold text-sage-700 bg-sage-50 border border-sage-100 px-3 py-1 rounded-full"></span>
+                    <h2 id="gv-title" class="text-2xl sm:text-3xl font-extrabold text-wood-900 mt-2"></h2>
+                    <div id="gv-price" class="text-xs sm:text-sm font-bold text-wood-700 mt-1"></div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button id="gv-add-btn" class="px-5 py-2.5 rounded-full bg-wood-700 hover:bg-wood-800 text-white text-sm font-bold shadow"></button>
+                    <a id="gv-wa" href="#" target="_blank" class="px-5 py-2.5 rounded-full bg-sage-600 hover:bg-sage-700 text-white text-sm font-bold shadow">
+                        واتساب
+                    </a>
+                </div>
+            </div>
+            <p id="gv-desc" class="text-center text-wood-700 max-w-3xl mx-auto mb-8 text-sm sm:text-base"></p>
+            <div id="gv-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </div>
+    </section>
+
+    <!-- نافذة إضافة رأي زبون -->
+    <div id="review-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4" onclick="closeReviewModal()">
+        <div class="soft-card rounded-3xl p-6 sm:p-8 w-full max-w-md space-y-4" onclick="event.stopPropagation()">
+            <div class="flex items-center justify-between">
+                <h3 class="text-xl font-extrabold text-wood-900">أضف رأيك وتجربتك</h3>
+                <button onclick="closeReviewModal()" class="w-9 h-9 rounded-full bg-cream-100 hover:bg-cream-200 text-wood-900 font-bold">✕</button>
+            </div>
+            <div>
+                <label class="block text-sm font-bold text-wood-800 mb-1">الاسم</label>
+                <input id="rev-name" type="text" placeholder="مثال: أم محمد" class="w-full p-3 rounded-xl border border-cream-200 bg-cream-50">
+            </div>
+            <div>
+                <label class="block text-sm font-bold text-wood-800 mb-1">المدينة / القرية</label>
+                <input id="rev-city" type="text" placeholder="مثال: نابلس، رام الله، قلقيلية..." class="w-full p-3 rounded-xl border border-cream-200 bg-cream-50">
+            </div>
+            <div>
+                <label class="block text-sm font-bold text-wood-800 mb-1">التقييم</label>
+                <select id="rev-stars" class="w-full p-3 rounded-xl border border-cream-200 bg-cream-50">
+                    <option value="5">★★★★★ (ممتاز)</option>
+                    <option value="4">★★★★☆ (جيد جداً)</option>
+                    <option value="3">★★★☆☆ (جيد)</option>
+                </select>
+            </div>
+            <div>
+                <label class="block text-sm font-bold text-wood-800 mb-1">تعليقك</label>
+                <textarea id="rev-text" rows="3" placeholder="احكيلنا عن جودة الخشب والتعامل والتركيب..." class="w-full p-3 rounded-xl border border-cream-200 bg-cream-50"></textarea>
+            </div>
+            <button id="rev-submit-btn" onclick="submitReview()" class="w-full py-3.5 rounded-full bg-sage-600 hover:bg-sage-700 text-white font-extrabold text-sm shadow-md transition">
+                نشر التعليق
+            </button>
+        </div>
+    </div>
+
+    <!-- عارض التكبير الكامل -->
+    <div id="lightbox" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 p-4" onclick="closeLightbox()">
+        <button onclick="closeLightbox()" class="absolute top-4 left-4 w-11 h-11 rounded-full bg-white text-wood-900 font-bold text-lg shadow">✕</button>
+        <img id="lightbox-img" src="" alt="" class="max-h-[95vh] max-w-[95vw] object-contain rounded-xl shadow-2xl" onclick="event.stopPropagation()">
+    </div>
+
+    <!-- الفوتر -->
+    <footer id="footer-contact" class="bg-cream-100/80 backdrop-blur-md border-t border-cream-200 py-10 text-center text-sm">
+        <div class="font-extrabold text-xl text-wood-900 mb-3">kids wooden city</div>
+        <div class="flex items-center justify-center gap-5 mb-3">
+            <a href="https://www.instagram.com/ps_wooden_city" target="_blank" class="text-wood-700 hover:text-pink-600 font-bold text-xs transition">إنستغرام</a>
+            <span class="text-wood-300">•</span>
+            <a href="https://www.tiktok.com/@woodencity0" target="_blank" class="text-wood-700 hover:text-wood-900 font-bold text-xs transition">تيك توك</a>
+            <span class="text-wood-300">•</span>
+            <a href="https://www.facebook.com/share/1FZncU8Msp/?mibextid=wwXIfr" target="_blank" class="text-wood-700 hover:text-blue-600 font-bold text-xs transition">فيسبوك</a>
+            <span class="text-wood-300">•</span>
+            <a href="https://wa.me/970515645320" target="_blank" class="text-wood-700 hover:text-sage-700 font-bold text-xs transition">واتساب</a>
+        </div>
+        <div class="text-wood-700 text-xs">عزون - قضاء قلقيلية، فلسطين • واتساب: 0515645320</div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+
+    <script>
+        const WHATSAPP_NUMBER = "970515645320";
+        const REVIEWS_SCRIPT_URL = ""; // ضع رابط Google Apps Script هنا عند تفعيله
+        function waUrl(msg) { return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`; }
+        document.getElementById("header-wa").href = waUrl("مرحباً kids wooden city، أود الاستفسار عن المنتجات.");
+        document.getElementById("review-wa-btn").href = waUrl("مرحباً kids wooden city، حابب أضيف تقييمي ورأيي في شغلكم:");
+
+        const CATEGORIES = ["الكل", "أثاث مونتيسوري", "التخوت والأسرّة", "ألعاب وتجهيزات حتى 7 سنوات", "غرف نوم الأطفال", "أركان النينجا والتسلق", "تجهيزات الروضات والحضانات", "السلالم والشبكات", "ألواح التسلق", "الألواح التعليمية", "المراجيح والأثاث"];
+
+        const INSTALLATIONS = [
+            "images/installations/1.jpg",
+            "images/installations/23.jpg",
+            "images/installations/33.jpg",
+            "images/installations/3234.jpg",
+            "images/installations/٢٠٢٦٠٩٢٢_١٥٣٢٠٦.jpg",
+            "images/installations/٢٠٢٦٠٨٠٩_١٨٥٦٠٢.jpg",
+            "images/installations/WhatsApp Image 2026-05-18 at 11.37.22 PM.jpg",
+            "images/installations/WhatsApp Image 2026-05-18 at 11.37.25 PM (4).jpg",
+            "images/installations/WhatsApp Image 2026-05-18 at 11.37.25 PM (3).jpg",
+            "images/installations/WhatsApp Image 2026-05-18 at 11.37.24 PM (1).jpg"
+        ];
+
+        let REVIEWS = [
+            { name: "زبون 1", city: "بسمة طبعون", stars: 5, text: "خيا وصلت هسا شكرا كثير عنجد الجودة بتجنن، ما توقعت الخشب يكون صب فكرت الخشب الخفيف شكرا كثير." },
+            { name: "زبون 2", city: "شفا عمرو", stars: 5, text: "الله يهنيك، للأمانة شغل نظيف بارك الله فيك." },
+            { name: "زبون 3", city: "كفر عقب", stars: 5, text: "يسلم إيديك ويعطيك ألف عافية. الله يبارك فيك ويبارك في شغلك ورزقك لأنه الشغل مرتب والله." },
+            { name: "زبون 4", city: "رام الله", stars: 5, text: "وصلتني ما شاء الله بتجنن وكثير ثقيلة وبنتي مباشرة تعلّمت عليها، عنجد كواليتي عالية. بسيطة طلع التأخير بيستاهل." },
+            { name: "زبون 5", city: "قلقيلية", stars: 5, text: "يعطيك ألف عافية يا رب، أولاً بارك الله فيك ع الشغل المرتب، صدقاً إشي صادر من القلب، كثير أعطى حيوية للمركز عنا." },
+            { name: "زبون 6", city: "نابلس", stars: 5, text: "وصلتنا إن شاء الله خلال هاليومين بنركبها، شكراً إلك على التعامل الراقي، وواضح قديش رضا الزبون مهم عندكم." },
+            { name: "زبون 7", city: "بعينة", stars: 5, text: "يسلم إيديكم جد بجنن ولا غلطة ما شاء الله، الله يباركلكم بشغلكم." },
+            { name: "زبون 8", city: "مجد الكروم", stars: 5, text: "يسلمو إيديك كثير مرتبة وحلوة." }
+        ];
+
+
+        function getPricingInfo(p) {
+            if (p.price) {
+                const sizeText = p.size ? `المقاس: ${p.size} • ` : "";
+                return {
+                    price: p.price,
+                    size: p.size || "حسب الطلب",
+                    label: `${sizeText}السعر: <span class='text-sage-700 font-extrabold'>${p.price.toLocaleString()} ₪</span>`,
+                    plain: p.size ? `${p.size} - ${p.price.toLocaleString()} ₪` : `${p.price.toLocaleString()} ₪`
+                };
+            }
+            if (p.size === "حسب المساحة") {
+                return { price: null, size: "حسب المساحة", label: "السعر والمقاس: <span class='text-sage-700 font-extrabold'>حسب المساحة</span>", plain: "حسب المساحة" };
+            }
+            if (p.cat === "ألواح التسلق" || p.cat === "السلالم والشبكات") {
+                return { price: 726, size: "220×60 سم", label: "المقاس: 220×60 سم • <span class='text-sage-700 font-extrabold'>726 ₪</span> (550 ₪/م²)", plain: "220×60 سم - 726 ₪" };
+            }
+            if (p.cat === "الألواح التعليمية") {
+                return { price: 396, size: "120×60 سم", label: "المقاس: 120×60 سم • <span class='text-sage-700 font-extrabold'>396 ₪</span> (550 ₪/م²)", plain: "120×60 سم - 396 ₪" };
+            }
+            if (p.cat === "أركان النينجا والتسلق") {
+                return { price: null, size: "حسب الطلب", label: "السعر: <span class='text-sage-700 font-extrabold'>550 ₪/م²</span> (حسب الطول والعرض والارتفاع)", plain: "550 ₪/م² حسب المقاسات" };
+            }
+            return { price: null, size: "", label: "السعر: يُحدّد حسب الطلب", plain: "يُحدّد حسب الطلب" };
+        }
+
+        const PRODUCTS = [
+            { id: 1, name: "لوح التسلق الصخري", cat: "ألواح التسلق", img: "images/1.jpg", desc: "أحجار ومقابض تسلق صخرية ملونة بأشكال متنوعة على خشب طبيعي. (المقاس: 220×60 سم)" },
+            { id: 2, name: "شبكة التسلق الخشبية", cat: "السلالم والشبكات", img: "images/2.jpg", desc: "إطار خشبي عمودي مع شبكة حبال متينة للتسلق. (المقاس: 220×60 سم)" },
+            { id: 3, name: "لوح الفتحات الدائرية للتسلق", cat: "ألواح التسلق", img: "images/3.jpg", desc: "لوح خشبي بفتحات دائرية بأحجام متنوعة. (المقاس: 220×60 سم)" },
+            { id: 4, name: "لوح المسارات الهندسية والخيوط الطويل", cat: "الألواح التعليمية", img: "images/4.jpg", desc: "لوح عمودي بأوتاد لربط الخيوط وتشكيل الأشكال الهندسية. (المقاس: 120×60 سم)" },
+            { id: 5, name: "لوح تسلق بالأوتاد الملونة", cat: "ألواح التسلق", img: "images/5.jpg", desc: "لوح خشبي مثقّب مع أوتاد أسطوانية ملونة. (المقاس: 220×60 سم)" },
+            { id: 6, name: "السلم الخشبي العمودي (10 درجات)", cat: "السلالم والشبكات", img: "images/6.jpg", desc: "قوائم خشبية متينة مع 10 درجات مستديرة. (المقاس: 220×60 سم)" },
+            { id: 7, name: "لوح الأوتاد الخشبية الكبير مع الصينية", cat: "الألواح التعليمية", img: "images/7.jpg", desc: "4 ألواح مجمّعة مثقبة مع أوتاد طبيعية وحوض سفلي. (المقاس: 120×60 سم)" },
+            { id: 8, name: "لوح التسلق بالدوائر الملونة", cat: "ألواح التسلق", img: "images/8.jpg", desc: "مقابض دائرية مسطحة بألوان أساسية للتسلق. (المقاس: 220×60 سم)" },
+            { id: 9, name: "السلم الخشبي الأفقي (8 درجات)", cat: "السلالم والشبكات", img: "images/9.jpg", desc: "سلم أفقي (Monkey Bars) من الخشب الطبيعي مع 8 درجات. (المقاس: 220×60 سم)" },
+            { id: 10, name: "الزحليقة الخشبية مع سلم الصعود", cat: "المراجيح والأثاث", img: "images/10.jpg", desc: "زحليقة بحواف جانبية آمنة وسلّم صغير للصعود." },
+            { id: 11, name: "المرجيحة الخشبية المستطيلة", cat: "المراجيح والأثاث", img: "images/11.jpg", desc: "مقعد خشبي مستطيل معلّق بحبال طويلة قابلة للربط." },
+            { id: 12, name: "حلقات الجمباز الخشبية", cat: "المراجيح والأثاث", img: "images/12.jpg", desc: "حلقتان خشبيتان معلقتان بحبال طويلة قابلة للربط." },
+            { id: 13, name: "سلم حائط مع عقلة علوية وحبل تسلق", cat: "السلالم والشبكات", img: "images/13.jpg", desc: "سلم عمودي مع عقلة أفقية وحبل تسلق معلّق. (المقاس: 220×60 سم)" },
+            { id: 14, name: "طاولة وكرسي الأطفال القابلة للتعليق", cat: "المراجيح والأثاث", img: "images/14.jpg", desc: "طاولة تُثبّت على السلالم مع كرسي خشبي مناسب." },
+            { id: 15, name: "سلم الحبال الخشبي (8 درجات)", cat: "المراجيح والأثاث", img: "images/15.jpg", desc: "سلم معلّق بحبال مع 8 درجات خشبية مستديرة." },
+            { id: 16, name: "مرجيحة القرص الدائرية الحمراء", cat: "المراجيح والأثاث", img: "images/16.jpg", desc: "مقعد دائري أحمر معلّق بحبل مع خطاف معدني علوي." },
+            { id: 17, name: "لوح لعبة XO", cat: "الألواح التعليمية", img: "images/XO.jpg", desc: "لوح لعبة XO خشبي تفاعلي وممتع للأطفال. (المقاس: 120×60 سم)" },
+            { id: 18, name: "لوح الأنابيب والكرات الملونة", cat: "الألواح التعليمية", img: "images/لوح الانابيب والكرات.jpg", desc: "4 أنابيب ملونة مع حوض سفلي لتجميع الكرات. (المقاس: 120×60 سم)" },
+            { id: 19, name: "لوح الأوتاد الملونة مع الصينية", cat: "الألواح التعليمية", img: "images/لوح الثقوب والقطع.jpg", desc: "لوح مثقّب مع أوتاد ملونة وحوض سفلي للتخزين. (المقاس: 120×60 سم)" },
+            { id: 20, name: "لوح الأشكال الهندسية المثقّب", cat: "الألواح التعليمية", img: "images/لوح الثقوب.jpg", desc: "لوح جداري مثقّب مع أشكال هندسية ملونة. (المقاس: 120×60 سم)" },
+            { id: 21, name: "لوح الحروف والأرقام (CNC)", cat: "الألواح التعليمية", img: "images/لوح الحروف.jpg", desc: "لوح محفور بالأرقام 1-9 والحروف الإنجليزية A-Z. (المقاس: 120×60 سم)" },
+            { id: 22, name: "لوح المسارات والخيوط مع الصينية", cat: "الألواح التعليمية", img: "images/لوح الخيوك.jpg", desc: "لوح أوتاد برؤوس حمراء وخيوط ملونة وحوض سفلي. (المقاس: 120×60 سم)" },
+            { id: 23, name: "لوح العداد الخشبي", cat: "الألواح التعليمية", img: "images/لوح العداد.jpg", desc: "إطار خشبي مع 7 صفوف من الخرز الملون للعد والتعلم. (المقاس: 120×60 سم)" },
+            { id: 24, name: "لوح المتاهة الحركية", cat: "الألواح التعليمية", img: "images/لوح المسارات.jpg", desc: "مسارات محفورة CNC مع مقابض حمراء للتنسيق الحركي. (المقاس: 120×60 سم)" },
+            {
+                id: 25,
+                name: "مجموعة غرفة الأطفال الخشبية",
+                cat: "غرف نوم الأطفال",
+                img: "images/bedrooms/1.jpg",
+                desc: "تصميم متكامل لغرفة نوم أطفال من الخشب الطبيعي يجمع بين السرير ومنطقة اللعب والتسلق ومساحات التخزين.",
+                gallery: [
+                    "images/bedrooms/1.jpg", "images/bedrooms/1n.jpg",
+                    "images/bedrooms/2.jpg", "images/bedrooms/2n.jpg",
+                    "images/bedrooms/3.jpg", "images/bedrooms/3n.jpg",
+                    "images/bedrooms/4.jpg", "images/bedrooms/5.jpg",
+                    "images/bedrooms/20260907_160247.jpg",
+                    "images/bedrooms/20260907_160241.jpg",
+                    "images/bedrooms/20260907_160210.jpg",
+                    "images/bedrooms/for dims.jpg",
+                    "images/bedrooms/plan.jpg", "images/bedrooms/plan1.jpg",
+                    "images/bedrooms/v1.jpg", "images/bedrooms/v2.jpg",
+                    "images/bedrooms/v3.jpg", "images/bedrooms/v4.jpg",
+                    "images/bedrooms/v5.jpg", "images/bedrooms/v6.jpg"
+                ]
+            },
+            {
+                id: 27,
+                name: "أركان النينجا والتسلق (معرض التصاميم)",
+                cat: "أركان النينجا والتسلق",
+                img: "images/play-corners/1.jpg",
+                desc: "مجموعة واسعة من تصاميم أركان النينجا والتسلق المتكاملة، السلم السويسري، الهيكساغون، والتصاميم القابلة للطي من الخشب الطبيعي. السعر: 550 ₪/م² (يُحسب حسب الطول والعرض والارتفاع المطلوب).",
+                gallery: [
+                    "images/play-corners/30 NOV 1.jpg", "images/play-corners/6.jpg",
+                    "images/play-corners/4.3 5.jpg", "images/play-corners/4.3 2.jpg",
+                    "images/play-corners/3.jpg", "images/play-corners/2.jpg",
+                    "images/play-corners/1.jpg", "images/play-corners/1 final  copy.jpg",
+                    "images/play-corners/323 (6).jpg", "images/play-corners/323 (5).jpg",
+                    "images/play-corners/323 (4).jpg", "images/play-corners/323 (3).jpg",
+                    "images/play-corners/323 (2).jpg", "images/play-corners/323 (1).jpg",
+                    "images/play-corners/44.jpg", "images/play-corners/33.jpg",
+                    "images/play-corners/fold2.jpg", "images/play-corners/f2.jpg",
+                    "images/play-corners/areej 6.jpg", "images/play-corners/areej 5.jpg",
+                    "images/play-corners/3000 ed.jpg", "images/play-corners/323 (9).jpg",
+                    "images/play-corners/323 (8).jpg", "images/play-corners/323 (7).jpg",
+                    "images/play-corners/k5.jpg", "images/play-corners/k2.jpg",
+                    "images/play-corners/k1.jpg", "images/play-corners/hex2.jpg",
+                    "images/play-corners/he2.jpg", "images/play-corners/he1.jpg",
+                    "images/play-corners/h4.jpg", "images/play-corners/fold3.jpg",
+                    "images/play-corners/سلم سويسري ملون ٤.jpg", "images/play-corners/سلم سويسري ملون ٢.jpg",
+                    "images/play-corners/sollam.jpg"
+                ]
+            },
+            {
+                id: 28,
+                name: "تجهيزات الروضات والحضانات (معرض التصاميم)",
+                cat: "تجهيزات الروضات والحضانات",
+                img: "images/kindergartens/1.jpg",
+                desc: "تصاميم متكاملة للروضات والحضانات من الخشب الطبيعي تشمل غرف الألعاب الحركية، جدران التسلق، أحواض الكرات، والمناطق التعليمية الآمنة.",
+                gallery: [
+                    "images/kindergartens/1 (12).jpg", "images/kindergartens/1 (11).jpg",
+                    "images/kindergartens/1 (9).jpg", "images/kindergartens/1 (7).jpg",
+                    "images/kindergartens/1 (5).jpg", "images/kindergartens/1 (4).jpg",
+                    "images/kindergartens/3sh.jpg", "images/kindergartens/2.jpg",
+                    "images/kindergartens/1.jpg", "images/kindergartens/1 (15).jpg",
+                    "images/kindergartens/1 (14).jpg", "images/kindergartens/1 (13).jpg",
+                    "images/kindergartens/n1.jpg", "images/kindergartens/2341234.jpg",
+                    "images/kindergartens/34253.jpg", "images/kindergartens/23423.jpg",
+                    "images/kindergartens/4sh.jpg", "images/kindergartens/4.jpg",
+                    "images/kindergartens/res1.jpg", "images/kindergartens/re4.jpg",
+                    "images/kindergartens/re3.jpg", "images/kindergartens/re1.jpg",
+                    "images/kindergartens/n4.jpg", "images/kindergartens/n3.jpg"
+                ]
+            },
+            { id: 30, name: "تخت مفرد", cat: "التخوت والأسرّة", price: 750, img: "images/bods/4.jpeg", desc: "سرير أطفال مفرد بتصميم مونتيسوري آمن من خشب البتولا مع حواجز حماية جانبية." },
+            { id: 31, name: "تخت مفرد 1", cat: "التخوت والأسرّة", price: 850, img: "images/beds/2.jpg", desc: "سرير أطفال مفرد من خشب البتولا بتصميم منخفض وعملي مع حواجز حماية." },
+            { id: 32, name: "تخت مفرد ونص على الأرض", cat: "التخوت والأسرّة", price: 1200, img: "images/bods/3.jpeg", desc: "سرير مونتيسوري مقاس مفرد ونص على الأرض مع حواجز أمان كاملة من خشب البتولا." },
+            { id: 33, name: "تخت مفرد ونص مرتفع عن الأرض", cat: "التخوت والأسرّة", price: 1800, img: "images/bods/6.jpeg", desc: "سرير أطفال مقاس مفرد ونص مرتفع عن الأرض بأرجل متينة وحواجز حماية من خشب البتولا." },
+            { id: 34, name: "تخت هرم مفرد ونص", cat: "التخوت والأسرّة", price: 2100, img: "images/bods/5.jpeg", desc: "سرير بيت (هرم) مقاس مفرد ونص من خشب البتولا مع حواجز جانبية آمنة." },
+            { id: 35, name: "تخت طبقتين مفرد", cat: "التخوت والأسرّة", price: 2500, img: "images/bods/1.jpeg", desc: "سرير أطفال طبقتين مفرد عملي وموفّر للمساحة من خشب البتولا مع حاجز حماية." },
+            { id: 63, name: "تخت مفرد", cat: "التخوت والأسرّة", price: 1100, img: "images/bods/7.jpeg", desc: "سرير أطفال مفرد من خشب البتولا بتصميم متين وآمن." },
+            { id: 36, name: "طاولة حواس", cat: "أثاث مونتيسوري", price: 550, img: "images/montessori/1 (1).jpeg", desc: "طاولة حواس خشبية مناسبة لأنشطة الأطفال وتنمية المهارات الحسية." },
+            { id: 64, name: "جسر / مسار توازن خشبي", cat: "أثاث مونتيسوري", price: 280, size: "طول القطعة 50 × عرض 10 سم", img: "images/montessori/1 (2).jpeg", desc: "مسار توازن خشبي من خشب البتولا لتنمية التوازن والحركة. (طول القطعة 50 × عرض 10 سم)" },
+            { id: 65, name: "خزانة تخزين مع صندوق قابل للسحب", cat: "أثاث مونتيسوري", price: 750, size: "طول 120 × عرض 50 × ارتفاع 60 سم", img: "images/montessori/1 (3).jpeg", desc: "وحدة تخزين عملية مع صندوق قابل للسحب لترتيب الألعاب. (طول 120 × عرض 50 × ارتفاع 60 سم)" },
+            { id: 66, name: "ثلاث صوانٍ متعددة القياس", cat: "أثاث مونتيسوري", price: 90, img: "images/montessori/1 (4).jpeg", desc: "مجموعة ثلاث صوانٍ خشبية متداخلة متعددة القياسات لأنشطة مونتيسوري." },
+            { id: 67, name: "رف جداري عمودي للكتب والألعاب", cat: "أثاث مونتيسوري", price: 450, size: "عرض 60 × ارتفاع 90 سم", img: "images/montessori/1 (5).jpeg", desc: "رف جداري عمودي من خشب البتولا لتنظيم الكتب والألعاب. (عرض 60 × ارتفاع 90 سم)" },
+            { id: 68, name: "برج تعلّم / طاولة وكرسي متحوّل (2 في 1)", cat: "أثاث مونتيسوري", price: 350, img: "images/montessori/1 (6).jpeg", desc: "برج تعلّم مونتيسوري يتحوّل إلى طاولة وكرسي للأطفال من خشب البتولا." },
+            { id: 37, name: "ركن قراءة مونتيسوري مع مقعد دائري ورف", cat: "أثاث مونتيسوري", price: 2500, size: "طول 250 × عرض 45 × ارتفاع 120 سم", img: "images/montessori/1 (13).jpeg", desc: "زاوية قراءة متكاملة مع مقعد دائري مريح ورفوف جانبية للكتب والألعاب. (المقاس: طول 250 × عرض 45 × ارتفاع 120 سم)" },
+            { id: 38, name: "حمال أدوات تنظيف", cat: "أثاث مونتيسوري", price: 250, size: "حسب المساحة", img: "images/montessori/1 (14).jpeg", desc: "حمال أدوات تنظيف خشبي منخفض ومناسب للأطفال. (السعر يبدأ من 250 ₪ أو حسب المساحة)" },
+            { id: 39, name: "وحدة قراءة وتخزين مونتيسوري بمنازل خشبية", cat: "أثاث مونتيسوري", size: "حسب المساحة", img: "images/montessori/1 (15).jpeg", desc: "خزانة تخزين ورفوف بتصميم منازل خشبية مع مقعد دائري للقراءة. (السعر والمقاس حسب المساحة)" },
+            { id: 40, name: "مطبخ مونتيسوري خشبي مع رفوف وحوض", cat: "أثاث مونتيسوري", price: 1450, size: "طول 150 × عرض 40 × ارتفاع 60 سم", img: "images/montessori/1 (16).jpeg", desc: "مطبخ أطفال خشبي عملي مع حوض ورفوف علوية وسفلية للحياة العملية. (المقاس: طول 150 × عرض 40 × ارتفاع 60 سم)" },
+            { id: 41, name: "مسرح أطفال", cat: "أثاث مونتيسوري", price: 650, size: "طول 120 × ارتفاع 80 سم", img: "images/montessori/1 (17).jpeg", desc: "مسرح أطفال خشبي للعب التخيلي والأنشطة اليومية. (المقاس: طول 120 × ارتفاع 80 سم)" },
+            { id: 42, name: "لوح كتابة أبيض خشبي بتصميم بيت", cat: "أثاث مونتيسوري", price: 550, size: "طول 120 × عرض 100 سم", img: "images/montessori/1 (18).jpeg", desc: "لوح كتابة ورسم خشبي بتصميم بيت مع رف سفلي للأقلام. (المقاس: طول 120 × عرض 100 سم)" },
+            { id: 43, name: "رف كتب حائطي", cat: "أثاث مونتيسوري", price: 750, size: "عرض 60 × ارتفاع 100 سم", img: "images/montessori/1 (19).jpeg", desc: "رف كتب حائطي خشبي لإبراز أغلفة الكتب وسهولة وصول الأطفال. (المقاس: ارتفاع 100 × عرض 60 سم)" },
+            { id: 44, name: "طاولة ليغو", cat: "أثاث مونتيسوري", price: 1100, size: "طول 120 × عرض 60 × ارتفاع 70 سم", img: "images/montessori/1 (20).jpeg", desc: "طاولة ليغو خشبية عملية للألعاب والأنشطة الحسية. (المقاس: طول 120 × عرض 60 × ارتفاع 70 سم)" },
+            { id: 45, name: "قوس وسحسيلة", cat: "أثاث مونتيسوري", price: 700, img: "images/montessori/1 (21).jpeg", desc: "قوس خشبي للتوازن والتسلق مرفق بسحسيلة مائلة." },
+            { id: 46, name: "رفوف أدوات مونتيسوري", cat: "أثاث مونتيسوري", price: 350, img: "images/montessori/1 (22).jpeg", desc: "رفوف خشبية مفتوحة لترتيب الصواني والوسائل التعليمية." },
+            { id: 47, name: "خزانة أحذية وشنط مع غيار للرضيع", cat: "أثاث مونتيسوري", price: 2500, size: "طول 200 × عرض 30 × ارتفاع 120 سم", img: "images/montessori/1 (23).jpeg", desc: "وحدة تخزين أحذية وشنط مع إضافة لغيار الطفل الرضيع. (المقاس: طول 200 × عرض 30 × ارتفاع 120 سم)" },
+            { id: 48, name: "رف عرض كتب أمامي منخفض", cat: "أثاث مونتيسوري", price: 180, size: "طول 60 × عرض 20 × ارتفاع 20 سم", img: "images/montessori/1 (24).jpeg", desc: "رف كتب منخفض بواجهة أمامية لتسهيل اختيار الطفل للكتاب. (المقاس: طول 60 × عرض 20 × ارتفاع 20 سم)" },
+            { id: 49, name: "كرسي", cat: "أثاث مونتيسوري", price: 80, img: "images/montessori/1 (25).jpeg", desc: "كرسي مونتيسوري خشبي ثابت بحواف ناعمة ومقبض علوي للحمل." },
+            { id: 50, name: "رف تخزين", cat: "أثاث مونتيسوري", price: 550, size: "طول 100 × عرض 30 × ارتفاع 90 سم", img: "images/montessori/1 (26).jpeg", desc: "مكتبة بثلاثة مستويات لحفظ الألعاب والصناديق التعليمية. (المقاس: طول 100 × عرض 30 × ارتفاع 90 سم)" },
+            { id: 51, name: "رف", cat: "أثاث مونتيسوري", price: 300, size: "طول 100 × عرض 30 × ارتفاع 30 سم", img: "images/montessori/1 (27).jpeg", desc: "رف خشبي منخفض يناسب غرف الأطفال والروضات. (المقاس: طول 100 × عرض 30 × ارتفاع 30 سم)" },
+            { id: 52, name: "رف", cat: "أثاث مونتيسوري", price: 450, size: "طول 100 × عرض 30 × ارتفاع 60 سم", img: "images/montessori/1 (28).jpeg", desc: "وحدة تخزين منخفضة برفّين لتنظيم الكتب والألعاب اليومية. (المقاس: طول 100 × عرض 30 × ارتفاع 60 سم)" },
+            { id: 53, name: "طاولة دائرية", cat: "أثاث مونتيسوري", price: 450, size: "قطر 90 × ارتفاع 37 سم", img: "images/montessori/1 (29).jpeg", desc: "طاولة دائرية متينة بأرجل خشبية مناسبة للعمل الجماعي. (المقاس: قطر 90 × ارتفاع 37 سم)" },
+            { id: 54, name: "حامل كتب مائل مع خزانة سفلية", cat: "أثاث مونتيسوري", price: 650, size: "طول 60 × عرض 40 × ارتفاع 90 سم", img: "images/montessori/1 (30).jpeg", desc: "واجهة عرض للكتب مع خزانة سفلية مغلقة للتخزين الإضافي. (المقاس: طول 60 × عرض 40 × ارتفاع 90 سم)" },
+            { id: 55, name: "رف كتب عمودي أمامي", cat: "أثاث مونتيسوري", price: 450, size: "طول 60 × عرض 30 × ارتفاع 60 سم", img: "images/montessori/1 (31).jpeg", desc: "رف كتب عمودي بواجهة أمامية لتوفير المساحة وعرض الكتب بوضوح. (المقاس: طول 60 × عرض 30 × ارتفاع 60 سم)" },
+            { id: 69, name: "مجموعة الخريف", cat: "أثاث مونتيسوري", price: 750, img: "images/montessori/1(32).jpeg", desc: "مجموعة الخريف الخشبية بتصميم شجرة من خشب البتولا للعب والأنشطة." },
+            { id: 56, name: "مجموعة ألعاب خشبية للأطفال", cat: "ألعاب وتجهيزات حتى 7 سنوات", price: 950, img: "images/kids-under-7/1 (1).jpg", desc: "مجموعة ألعاب وتجهيزات خشبية آمنة ومناسبة للأطفال حتى عمر 7 سنوات من خشب البتولا." },
+            { id: 57, name: "قوس خشبي", cat: "ألعاب وتجهيزات حتى 7 سنوات", price: 450, img: "images/kids-under-7/1 (2).jpg", desc: "قوس خشبي للتوازن والتسلق آمن ومناسب للأطفال حتى 7 سنوات." },
+            { id: 58, name: "متاهة خشبية", cat: "ألعاب وتجهيزات حتى 7 سنوات", price: 950, img: "images/kids-under-7/1 (3).jpg", desc: "متاهة خشبية تفاعلية لتنمية مهارات الطفل وحركته." },
+            { id: 59, name: "مجموعة ألعاب خشبية 2", cat: "ألعاب وتجهيزات حتى 7 سنوات", price: 550, img: "images/kids-under-7/1 (4).jpg", desc: "مجموعة ألعاب خشبية آمنة ومصممة للأطفال حتى 7 سنوات." },
+            { id: 60, name: "جامع (لعبة خشبية)", cat: "ألعاب وتجهيزات حتى 7 سنوات", price: 850, img: "images/kids-under-7/1 f.jpg", desc: "تصميم جامع خشبي للأطفال من خشب البتولا." },
+            { id: 61, name: "مجموعة تسلق ولعب للأطفال", cat: "ألعاب وتجهيزات حتى 7 سنوات", price: 2950, size: "طول 150 × عرض 120 × ارتفاع 150 سم", img: "images/kids-under-7/1.jpg", desc: "مجموعة تسلق ولعب خشبية متكاملة للأطفال. (المقاس: طول 150 × عرض 120 × ارتفاع 150 سم)" },
+            { id: 62, name: "تجهيز ألعاب خشبية (حسب المساحة)", cat: "ألعاب وتجهيزات حتى 7 سنوات", size: "حسب المساحة", img: "images/kids-under-7/6.jpg", desc: "تجهيز ألعاب خشبية مخصص للأطفال حتى 7 سنوات. (السعر والمقاس حسب المساحة)" }
+        ];
+
+        let activeCat = "الكل";
+        let cartQty = JSON.parse(localStorage.getItem("kwc_cart_qty") || "{}");
+        let selectedIds = new Set(Object.keys(cartQty).map(Number));
+        let currentGalleryProductId = null;
+
+        function saveCart() {
+            localStorage.setItem("kwc_cart_qty", JSON.stringify(cartQty));
+        }
+
+        function renderInstallations() {
+            document.getElementById("installations-carousel").innerHTML = INSTALLATIONS.map((src, i) => `
+                <div class="soft-card snap-start flex-shrink-0 w-72 sm:w-80 rounded-3xl p-2.5 cursor-zoom-in group" onclick="openLightboxFromEl(this.querySelector('img'))">
+                    <div class="relative overflow-hidden rounded-2xl bg-cream-50">
+                        <img src="${src}" onerror="handleImgFallback(this)" alt="عمل مركّب ${i + 1}" class="zoom-img w-full h-80 object-cover">
+                        <span class="absolute bottom-3 right-3 px-3 py-1 rounded-full bg-black/55 backdrop-blur text-white text-[11px] font-bold">
+                            #${i + 1}
+                        </span>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        function loadLocalReviews() {
+            try {
+                const saved = JSON.parse(localStorage.getItem("kwc_reviews_local") || "null");
+                if (Array.isArray(saved) && saved.length > REVIEWS.length) {
+                    REVIEWS = saved;
+                }
+            } catch (e) {}
+        }
+
+        function renderReviews() {
+            document.getElementById("reviews-grid").innerHTML = REVIEWS.map(r => {
+                const count = Math.min(5, Math.max(1, Number(r.stars) || 5));
+                const stars = "★".repeat(count) + "☆".repeat(5 - count);
+                return `
+                <div class="review-chip flex-shrink-0 w-36 sm:w-40 h-28 rounded-2xl bg-white/45 backdrop-blur-md border border-cream-200 p-3 text-right flex flex-col justify-between gap-1.5 shadow-sm cursor-pointer relative overflow-hidden transition-all duration-300 ease-out hover:w-72 sm:hover:w-80 hover:h-auto hover:min-h-[190px] hover:p-5 hover:shadow-2xl hover:border-amberwarm-500 hover:z-30 mx-1" tabindex="0">
+                    <div class="flex items-center justify-between gap-1">
+                        <span class="font-extrabold text-xs text-wood-900 truncate">${r.name}</span>
+                        <span class="text-amberwarm-500 text-[10px] tracking-tight flex-shrink-0">${stars}</span>
+                    </div>
+                    <p class="review-text text-[11px] text-wood-700 leading-relaxed line-clamp-2 transition-all duration-300">"${r.text}"</p>
+                    <div class="text-[10px] text-sage-700 font-bold truncate">${r.city}</div>
+                </div>`;
+            }).join("");
+        }
+
+        function openReviewModal() {
+            const m = document.getElementById("review-modal");
+            m.classList.remove("hidden");
+            m.classList.add("flex");
+        }
+        function closeReviewModal() {
+            const m = document.getElementById("review-modal");
+            m.classList.add("hidden");
+            m.classList.remove("flex");
+        }
+
+        async function submitReview() {
+            const name = document.getElementById("rev-name").value.trim();
+            const city = document.getElementById("rev-city").value.trim() || "فلسطين";
+            const stars = parseInt(document.getElementById("rev-stars").value, 10) || 5;
+            const text = document.getElementById("rev-text").value.trim();
+            if (!name || !text) { alert("الرجاء كتابة الاسم والتعليق."); return; }
+
+            const btn = document.getElementById("rev-submit-btn");
+            btn.disabled = true; btn.textContent = "جاري النشر...";
+
+            const newRev = { name, city, stars, text };
+            REVIEWS.unshift(newRev);
+            localStorage.setItem("kwc_reviews_local", JSON.stringify(REVIEWS));
+            renderReviews();
+
+            if (REVIEWS_SCRIPT_URL) {
+                try {
+                    await fetch(REVIEWS_SCRIPT_URL, {
+                        method: "POST",
+                        mode: "no-cors",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify(newRev)
+                    });
+                } catch (e) {}
+            }
+
+            document.getElementById("rev-name").value = "";
+            document.getElementById("rev-city").value = "";
+            document.getElementById("rev-text").value = "";
+            btn.disabled = false; btn.textContent = "نشر التعليق";
+            closeReviewModal();
+        }
+
+        function scrollCarousel(direction) {
+            document.getElementById("installations-carousel").scrollBy({ left: direction * 340, behavior: "smooth" });
+        }
+
+        function openLightboxFromEl(imgEl) {
+            if (!imgEl || !imgEl.src) return;
+            openLightbox(imgEl.src);
+        }
+
+        function hideAllViews() {
+            document.querySelectorAll(".page-view").forEach(v => v.classList.add("hidden"));
+        }
+
+        function animateViewIn(el) {
+            if (!el) return;
+            el.classList.remove("hidden");
+            if (window.gsap && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+                gsap.fromTo(el, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.42, ease: "power2.out", clearProps: "transform" });
+                ScrollTrigger.refresh();
+            }
+        }
+
+        function updateBadges() {
+            const count = Object.values(cartQty).reduce((a, b) => a + b, 0);
+            document.getElementById("cart-badge").textContent = count;
+            document.getElementById("catalog-cart-count").textContent = count;
+        }
+
+        function showHome() {
+            hideAllViews();
+            animateViewIn(document.getElementById("home-view"));
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function navigateToAnchor(selector) {
+            const home = document.getElementById("home-view");
+            if (home.classList.contains("hidden")) {
+                hideAllViews();
+                animateViewIn(home);
+                setTimeout(() => {
+                    const target = document.querySelector(selector);
+                    if (target) target.scrollIntoView({ behavior: "smooth" });
+                }, 100);
+            } else {
+                const target = document.querySelector(selector);
+                if (target) target.scrollIntoView({ behavior: "smooth" });
+            }
+        }
+
+        function openCategory(cat) {
+            activeCat = cat;
+            hideAllViews();
+            document.getElementById("catalog-heading").textContent = cat === "الكل" ? `كل المنتجات (${PRODUCTS.length} منتج)` : cat;
+            renderFilters();
+            renderGrid();
+            animateViewIn(document.getElementById("catalog-view"));
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function showOrderPage() {
+            hideAllViews();
+            renderOrderItems();
+            animateViewIn(document.getElementById("order-view"));
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function renderFilters() {
+            document.getElementById("filters").innerHTML = CATEGORIES.map(c => `
+                <button onclick="setCat('${c}')" class="px-4 py-2 rounded-full text-sm font-bold border transition ${activeCat === c ? 'bg-wood-800 text-white border-wood-800 shadow' : 'bg-white text-wood-800 border-cream-200 hover:bg-cream-100'}">${c}</button>
+            `).join("");
+        }
+
+        function setCat(c) {
+            activeCat = c;
+            document.getElementById("catalog-heading").textContent = c === "الكل" ? `كل المنتجات (${PRODUCTS.length} منتج)` : c;
+            renderFilters();
+            renderGrid();
+        }
+
+        function togglePiece(id) {
+            if (selectedIds.has(id)) {
+                selectedIds.delete(id);
+                delete cartQty[id];
+            } else {
+                selectedIds.add(id);
+                cartQty[id] = 1;
+            }
+            saveCart();
+            updateBadges();
+            renderGrid();
+            renderOrderItems();
+            if (currentGalleryProductId === id) updateGalleryAddBtn(id);
+        }
+
+        function changeQty(id, delta) {
+            const next = (cartQty[id] || 1) + delta;
+            if (next <= 0) {
+                selectedIds.delete(id);
+                delete cartQty[id];
+            } else {
+                selectedIds.add(id);
+                cartQty[id] = next;
+            }
+            saveCart();
+            updateBadges();
+            renderOrderItems();
+            renderGrid();
+        }
+
+        function clearAllPieces() {
+            selectedIds.clear();
+            cartQty = {};
+            saveCart();
+            updateBadges();
+            renderGrid();
+            renderOrderItems();
+            if (currentGalleryProductId) updateGalleryAddBtn(currentGalleryProductId);
+        }
+
+        function renderGrid() {
+            const q = (document.getElementById("catalog-search")?.value || "").trim().toLowerCase();
+            const pricedOnly = document.getElementById("priced-only-toggle")?.checked || false;
+            const sortBy = document.getElementById("catalog-sort")?.value || "default";
+
+            let list = activeCat === "الكل" ? [...PRODUCTS] : PRODUCTS.filter(p => p.cat === activeCat);
+
+            if (q) {
+                list = list.filter(p =>
+                    p.name.toLowerCase().includes(q) ||
+                    p.desc.toLowerCase().includes(q) ||
+                    p.cat.toLowerCase().includes(q)
+                );
+            }
+            if (pricedOnly) {
+                list = list.filter(p => getPricingInfo(p).price !== null);
+            }
+            if (sortBy === "price-asc") {
+                list.sort((a, b) => (getPricingInfo(a).price ?? 999999) - (getPricingInfo(b).price ?? 999999));
+            } else if (sortBy === "price-desc") {
+                list.sort((a, b) => (getPricingInfo(b).price ?? -1) - (getPricingInfo(a).price ?? -1));
+            }
+
+            document.getElementById("products-grid").innerHTML = list.map(p => {
+                const isSelected = selectedIds.has(p.id);
+                const info = getPricingInfo(p);
+                return `
+                <div class="product-card soft-card rounded-2xl overflow-hidden flex flex-col">
+                    <div onclick="openGalleryView(${p.id})" class="relative h-52 bg-cream-50 p-3 flex items-center justify-center border-b border-cream-200 cursor-pointer overflow-hidden">
+                        <img src="${p.img}" onerror="handleImgFallback(this)" alt="${p.name}" class="zoom-img max-h-full max-w-full object-contain">
+                        ${p.gallery ? `<span class="absolute top-2 left-2 text-[10px] font-bold bg-wood-800/85 text-white px-2.5 py-0.5 rounded-full">${p.gallery.length} صورة</span>` : ''}
+                        <span class="product-overlay-btn absolute bottom-2.5 left-1/2 -translate-x-1/2 whitespace-nowrap px-4 py-1.5 rounded-full bg-wood-900/90 text-white text-xs font-bold shadow">مشاهدة التفاصيل</span>
+                    </div>
+                    <div class="p-4 flex-1 flex flex-col">
+                        <span class="text-[11px] font-bold text-sage-700 bg-sage-50 border border-sage-100 px-2.5 py-0.5 rounded-full self-start mb-2">${p.cat}</span>
+                        <h3 class="font-extrabold text-wood-900 text-sm mb-1">${p.name}</h3>
+                        <p class="text-xs text-wood-700 mb-3 flex-1">${p.desc}</p>
+                        <div class="text-xs font-bold text-wood-600 mb-3">${info.label}</div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button onclick="openGalleryView(${p.id})" class="py-2 rounded-full bg-cream-100 hover:bg-cream-200 text-wood-900 text-xs font-bold transition">${p.gallery ? 'عرض الصور' : 'تكبير'}</button>
+                            <button onclick="togglePiece(${p.id})" class="py-2 rounded-full text-xs font-bold transition ${isSelected ? 'bg-sage-600 text-white hover:bg-sage-700' : 'bg-wood-800 text-white hover:bg-wood-900'}">
+                                ${isSelected ? '✓ في القائمة' : '+ أضف لقائمة الطلب'}
+                            </button>
+                        </div>
+                    </div>
+                </div>`;
+            }).join("");
+
+            if (window.gsap && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+                gsap.fromTo(".product-card",
+                    { opacity: 0, y: 20 },
+                    { opacity: 1, y: 0, duration: 0.45, stagger: 0.04, ease: "power2.out", clearProps: "transform" }
+                );
+            }
+        }
+
+        function renderOrderItems() {
+            const box = document.getElementById("order-items-list");
+            if (selectedIds.size === 0) {
+                box.innerHTML = `
+                    <div class="text-center py-8 bg-cream-50 border-2 border-dashed border-cream-200 rounded-2xl">
+                        <p class="text-wood-700 text-sm mb-3">قائمة الطلب فارغة حالياً.</p>
+                        <button onclick="openCategory('الكل')" class="px-5 py-2 rounded-full bg-wood-800 text-white text-xs font-bold">اختر قطع من الكتالوج</button>
+                    </div>`;
+                return;
+            }
+            let total = 0;
+            let hasCustomPrice = false;
+            const itemsHtml = [...selectedIds].map(id => {
+                const p = PRODUCTS.find(x => x.id === id);
+                if (!p) return "";
+                const info = getPricingInfo(p);
+                const qty = cartQty[id] || 1;
+                if (info.price !== null) total += info.price * qty;
+                else hasCustomPrice = true;
+                return `
+                <div class="flex flex-wrap items-center justify-between gap-3 p-3 rounded-2xl bg-cream-50 border border-cream-200">
+                    <div class="flex items-center gap-3">
+                        <img src="${p.img}" onerror="handleImgFallback(this)" class="w-14 h-14 object-contain rounded-xl bg-white p-1 border border-cream-200">
+                        <div>
+                            <div class="font-extrabold text-sm text-wood-900">${p.name}</div>
+                            <div class="text-xs text-sage-700 font-bold">
+                                ${info.price !== null ? `${info.plain}` : `${p.cat} • ${info.plain}`}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="changeQty(${p.id}, -1)" class="w-8 h-8 rounded-full bg-white border border-cream-200 font-extrabold text-wood-900">-</button>
+                        <span class="min-w-[24px] text-center font-extrabold text-sm text-wood-900">${qty}</span>
+                        <button onclick="changeQty(${p.id}, 1)" class="w-8 h-8 rounded-full bg-white border border-cream-200 font-extrabold text-wood-900">+</button>
+                        <button onclick="togglePiece(${p.id})" class="px-3 py-1.5 rounded-full bg-red-50 hover:bg-red-100 text-red-600 text-xs font-bold border border-red-200">
+                            حذف
+                        </button>
+                    </div>
+                </div>`;
+            }).join("");
+
+            const totalHtml = total > 0 ? `
+                <div class="mt-4 p-4 rounded-2xl bg-sage-50 border border-sage-100 flex items-center justify-between">
+                    <span class="font-extrabold text-sm text-wood-900">مجموع القطع المسعّرة (${hasCustomPrice ? 'غير شامل القطع حسب الطلب' : 'الإجمالي'}):</span>
+                    <span class="font-black text-lg text-sage-700">${total.toLocaleString()} ₪</span>
+                </div>` : '';
+
+            box.innerHTML = itemsHtml + totalHtml;
+        }
+
+        function updateGalleryAddBtn(id) {
+            const btn = document.getElementById("gv-add-btn");
+            const isSelected = selectedIds.has(id);
+            btn.textContent = isSelected ? "✓ تمت الإضافة لقائمة الطلب" : "+ أضف لقائمة الطلب";
+            btn.className = `px-5 py-2.5 rounded-full text-white text-sm font-bold shadow ${isSelected ? 'bg-sage-600 hover:bg-sage-700' : 'bg-wood-800 hover:bg-wood-900'}`;
+            btn.onclick = () => togglePiece(id);
+        }
+
+        function openGalleryView(id) {
+            const p = PRODUCTS.find(x => x.id === id);
+            const info = getPricingInfo(p);
+            currentGalleryProductId = id;
+            const images = p.gallery && p.gallery.length ? p.gallery : [p.img];
+            document.getElementById("gv-cat").textContent = p.cat;
+            document.getElementById("gv-title").textContent = p.name;
+            document.getElementById("gv-price").innerHTML = info.label;
+            document.getElementById("gv-desc").textContent = p.desc;
+            document.getElementById("gv-wa").href = waUrl("مرحباً kids wooden city، أود طلب تفاصيل وسعر: " + p.name + (info.plain ? ` (${info.plain})` : ""));
+            updateGalleryAddBtn(id);
+
+            document.getElementById("gv-grid").innerHTML = images.map((src, i) => `
+                <div class="soft-card rounded-2xl p-3 cursor-zoom-in overflow-hidden" onclick="openLightboxFromEl(this.querySelector('img'))">
+                    <img src="${src}" onerror="handleImgFallback(this)" alt="${p.name} - ${i + 1}" class="zoom-img w-full h-auto max-h-[650px] object-contain mx-auto rounded-xl bg-cream-50">
+                </div>
+            `).join("");
+
+            hideAllViews();
+            animateViewIn(document.getElementById("gallery-view"));
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function closeGalleryView() {
+            currentGalleryProductId = null;
+            hideAllViews();
+            animateViewIn(document.getElementById("catalog-view"));
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function openLightbox(src) {
+            const lb = document.getElementById("lightbox");
+            const img = document.getElementById("lightbox-img");
+            img.src = src;
+            lb.classList.remove("hidden");
+            lb.classList.add("flex");
+            if (window.gsap && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+                gsap.fromTo(lb, { opacity: 0 }, { opacity: 1, duration: 0.25 });
+                gsap.fromTo(img, { scale: 0.94 }, { scale: 1, duration: 0.3, ease: "power2.out" });
+            }
+        }
+        function closeLightbox() {
+            const lb = document.getElementById("lightbox");
+            lb.classList.add("hidden");
+            lb.classList.remove("flex");
+        }
+
+        function copyOrderSummary() {
+            if (selectedIds.size === 0) { alert("قائمة الطلب فارغة."); return; }
+            let total = 0;
+            const lines = [...selectedIds].map(id => {
+                const p = PRODUCTS.find(x => x.id === id);
+                const info = getPricingInfo(p);
+                const qty = cartQty[id] || 1;
+                if (info.price !== null) total += info.price * qty;
+                return `- ${p.name} (الكمية: ${qty}) - ${info.plain}`;
+            });
+            let text = `طلب من kids wooden city:\n${lines.join("\n")}`;
+            if (total > 0) text += `\nالمجموع للقطع المسعّرة: ${total.toLocaleString()} ₪`;
+            navigator.clipboard.writeText(text).then(() => alert("تم نسخ ملخص الطلب بنجاح!"));
+        }
+
+        function sendDesignToWhatsApp() {
+            if (selectedIds.size === 0) { alert("اختر قطعة واحدة على الأقل من الكتالوج أولاً."); return; }
+            let total = 0;
+            const names = [...selectedIds].map(id => {
+                const p = PRODUCTS.find(x => x.id === id);
+                const info = getPricingInfo(p);
+                const qty = cartQty[id] || 1;
+                if (info.price !== null) total += info.price * qty;
+                return `${p.name}${qty > 1 ? ` ×${qty}` : ""} (${info.plain})`;
+            });
+            const wood = document.getElementById("woodColor").value;
+            const rungs = document.getElementById("rungsColor").value;
+            const mat = document.getElementById("matColor").value;
+            const roomSize = document.getElementById("roomSize").value.trim();
+            const notes = document.getElementById("notes").value.trim();
+
+            let msg = `مرحباً kids wooden city، اخترت قائمة الطلب التالية من الكتالوج:\n\n`;
+            msg += `• القطع المختارة:\n- ${names.join('\n- ')}\n`;
+            if (total > 0) msg += `\n• مجموع القطع المسعّرة: ${total.toLocaleString()} ₪\n`;
+            msg += `\n• لون الخشب: ${wood}\n• لون العصي: ${rungs}\n• لون الفرشة: ${mat}`;
+            if (roomSize) msg += `\n• مساحة الغرفة/الحائط: ${roomSize}`;
+            if (notes) msg += `\n• ملاحظات: ${notes}`;
+            window.open(waUrl(msg), "_blank");
+        }
+
+        renderInstallations();
+        loadLocalReviews();
+        renderReviews();
+        renderFilters();
+        renderGrid();
+        renderOrderItems();
+        updateBadges();
+
+        window.addEventListener("load", () => {
+            if (!window.gsap || !window.ScrollTrigger) return;
+            gsap.registerPlugin(ScrollTrigger);
+
+            const mm = gsap.matchMedia();
+
+            mm.add("(prefers-reduced-motion: no-preference)", () => {
+                gsap.from(".hero-stagger", {
+                    y: 32, opacity: 0, duration: 0.8, stagger: 0.11, ease: "power3.out", clearProps: "transform"
+                });
+
+                gsap.from(".hero-media", {
+                    x: 45, opacity: 0, duration: 0.95, delay: 0.15, ease: "power3.out", clearProps: "transform"
+                });
+
+                gsap.to(".hero-orb", {
+                    y: 16, x: -10, duration: 5.5, repeat: -1, yoyo: true, ease: "sine.inOut", stagger: 0.8
+                });
+
+                gsap.utils.toArray(".reveal-section").forEach((section) => {
+                    gsap.from(section, {
+                        y: 36, opacity: 0, duration: 0.8, ease: "power2.out", clearProps: "transform",
+                        scrollTrigger: { trigger: section, start: "top 84%", once: true }
+                    });
+                });
+
+                gsap.utils.toArray(".stagger-group").forEach((group) => {
+                    const items = group.querySelectorAll(".stagger-item");
+                    if (!items.length) return;
+                    gsap.from(items, {
+                        y: 28, opacity: 0, duration: 0.7, stagger: 0.09, ease: "power2.out", clearProps: "transform",
+                        scrollTrigger: { trigger: group, start: "top 85%", once: true }
+                    });
+                });
+            });
+
+            mm.add("(min-width: 768px) and (prefers-reduced-motion: no-preference)", () => {
+                gsap.utils.toArray(".parallax-item").forEach((el) => {
+                    const yMove = parseFloat(el.dataset.parallaxY || "24");
+                    gsap.to(el, {
+                        y: yMove, ease: "none",
+                        scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: 0.8 }
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>
