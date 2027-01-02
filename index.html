@@ -114,6 +114,25 @@
             pointer-events: none;
         }
 
+        @media (max-width: 767px) {
+            .soft-card {
+                backdrop-filter: none !important;
+                -webkit-backdrop-filter: none !important;
+                background: rgba(255, 255, 255, 0.88) !important;
+                will-change: auto !important;
+            }
+            .soft-card img.zoom-img {
+                will-change: auto !important;
+            }
+            .hero-orb {
+                display: none !important;
+            }
+            .backdrop-blur-xl, .backdrop-blur-md, .backdrop-blur-sm, .backdrop-blur-\[2px\], .backdrop-blur-\[1\.5px\] {
+                backdrop-filter: none !important;
+                -webkit-backdrop-filter: none !important;
+            }
+        }
+
         @media (prefers-reduced-motion: reduce) {
             html { scroll-behavior: auto; }
             .soft-card, .soft-card img.zoom-img, .product-overlay-btn {
@@ -264,7 +283,7 @@
 
                     <div class="lg:col-span-6 hero-media parallax-item" data-parallax-y="32">
                         <div class="relative rounded-[2rem] overflow-hidden bg-white p-2 sm:p-3 shadow-2xl border border-cream-200">
-                            <video autoplay loop muted playsinline controls class="w-full h-[300px] sm:h-[440px] lg:h-[520px] object-cover rounded-[1.5rem] block">
+                            <video loop muted playsinline controls preload="metadata" class="w-full h-[300px] sm:h-[440px] lg:h-[520px] object-cover rounded-[1.5rem] block">
                                 <source src="images/intro.mp4" type="video/mp4">
                                 متصفحك لا يدعم تشغيل الفيديو.
                             </video>
@@ -312,7 +331,7 @@
 
         <!-- شبكة الأقسام (Bento Grid) -->
         <div id="categories-bento-section" class="relative overflow-hidden border-b border-cream-200/80 py-14">
-            <img src="images/132.jpg" data-alts="images/132.jpeg,images/132.png,images/132.webp,132.jpg,132.jpeg" onerror="handleImgFallback(this)" alt="خلفية الأقسام" class="absolute inset-0 w-full h-full object-cover object-center opacity-60 brightness-72 contrast-115 pointer-events-none select-none">
+            <img src="images/132.jpg" data-alts="images/132.jpeg,images/132.png,images/132.webp,132.jpg,132.jpeg" onerror="handleImgFallback(this)" alt="خلفية الأقسام" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover object-center opacity-60 brightness-72 contrast-115 pointer-events-none select-none">
             <div class="absolute inset-0 bg-gradient-to-b from-wood-900/35 via-wood-900/22 to-cream-50/60 backdrop-blur-[1.5px] pointer-events-none"></div>
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6 stagger-group">
@@ -430,7 +449,7 @@
 
         <!-- قسم منهج مونتيسوري -->
         <div id="montessori-section" class="relative section-bg-montessori border-y border-cream-200/80 py-14 sm:py-16 overflow-hidden">
-            <img src="images/132.jpg" data-alts="images/132.jpeg,images/132.png,images/132.webp,132.jpg,132.jpeg" onerror="handleImgFallback(this)" alt="خلفية مونتيسوري 132" class="absolute inset-0 w-full h-full object-cover object-center opacity-62 brightness-72 contrast-115 pointer-events-none select-none">
+            <img src="images/132.jpg" data-alts="images/132.jpeg,images/132.png,images/132.webp,132.jpg,132.jpeg" onerror="handleImgFallback(this)" alt="خلفية مونتيسوري 132" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover object-center opacity-62 brightness-72 contrast-115 pointer-events-none select-none">
             <div class="absolute inset-0 bg-gradient-to-b from-wood-900/42 via-wood-900/28 to-cream-50/62 backdrop-blur-[2px] pointer-events-none"></div>
             <div class="hero-orb absolute -top-16 -left-16 w-64 h-64 rounded-full bg-sage-500/10 blur-3xl"></div>
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -464,7 +483,7 @@
 
         <!-- قسم أعمالنا المركّبة عند الزبائن -->
         <div id="installations-section" class="relative section-bg-installations rounded-[2.5rem] border border-cream-200/80 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 my-10 py-12 overflow-hidden reveal-section">
-            <img src="images/3332.jpg" data-alts="images/3332.jpeg,images/3332.png,images/3332.webp,3332.jpg,3332.jpeg" onerror="handleImgFallback(this)" alt="خلفية أعمالنا المركّبة 3332" class="absolute inset-0 w-full h-full object-cover object-center opacity-58 brightness-70 contrast-115 pointer-events-none select-none">
+            <img src="images/3332.jpg" data-alts="images/3332.jpeg,images/3332.png,images/3332.webp,3332.jpg,3332.jpeg" onerror="handleImgFallback(this)" alt="خلفية أعمالنا المركّبة 3332" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover object-center opacity-58 brightness-70 contrast-115 pointer-events-none select-none">
             <div class="absolute inset-0 bg-gradient-to-b from-wood-900/35 via-wood-900/25 to-cream-50/70 backdrop-blur-[2px] pointer-events-none"></div>
             <div class="relative z-10">
             <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
@@ -485,7 +504,7 @@
 
         <!-- أنواع الخشب -->
         <div id="wood-types-section" class="relative section-bg-wood rounded-[2.5rem] border border-cream-200/80 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 p-6 sm:p-10 mb-10 overflow-hidden reveal-section">
-            <img src="images/3214.jpg" data-alts="images/3214.jpeg,images/3214.png,images/3214.webp,3214.jpg,3214.jpeg" onerror="handleImgFallback(this)" alt="خلفية أنواع الخشب 3214" class="absolute inset-0 w-full h-full object-cover object-center opacity-58 brightness-70 contrast-115 pointer-events-none select-none">
+            <img src="images/3214.jpg" data-alts="images/3214.jpeg,images/3214.png,images/3214.webp,3214.jpg,3214.jpeg" onerror="handleImgFallback(this)" alt="خلفية أنواع الخشب 3214" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover object-center opacity-58 brightness-70 contrast-115 pointer-events-none select-none">
             <div class="absolute inset-0 bg-gradient-to-b from-wood-900/35 via-wood-900/25 to-cream-50/70 backdrop-blur-[2px] pointer-events-none"></div>
             <div class="relative z-10">
             <div class="mb-5">
@@ -537,7 +556,7 @@
 
         <!-- شريط آراء الزبائن -->
         <div id="reviews-section" class="relative section-bg-reviews rounded-[2.5rem] border border-cream-200/80 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 p-6 sm:p-10 mb-14 overflow-hidden reveal-section">
-            <img src="images/554.jpg" data-alts="images/554.jpeg,images/554.png,images/554.webp,554.jpg,554.jpeg" onerror="handleImgFallback(this)" alt="خلفية آراء الزبائن 554" class="absolute inset-0 w-full h-full object-cover object-center opacity-58 brightness-70 contrast-115 pointer-events-none select-none">
+            <img src="images/554.jpg" data-alts="images/554.jpeg,images/554.png,images/554.webp,554.jpg,554.jpeg" onerror="handleImgFallback(this)" alt="خلفية آراء الزبائن 554" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover object-center opacity-58 brightness-70 contrast-115 pointer-events-none select-none">
             <div class="absolute inset-0 bg-gradient-to-b from-wood-900/35 via-wood-900/25 to-cream-50/70 backdrop-blur-[2px] pointer-events-none"></div>
             <div class="relative z-10">
             <div class="flex flex-wrap items-end justify-between gap-4 mb-4">
@@ -954,7 +973,7 @@
             document.getElementById("installations-carousel").innerHTML = INSTALLATIONS.map((src, i) => `
                 <div class="soft-card snap-start flex-shrink-0 w-72 sm:w-80 rounded-3xl p-2.5 cursor-zoom-in group" onclick="openLightboxFromEl(this.querySelector('img'))">
                     <div class="relative overflow-hidden rounded-2xl bg-cream-50">
-                        <img src="${src}" onerror="handleImgFallback(this)" alt="عمل مركّب ${i + 1}" class="zoom-img w-full h-80 object-cover">
+                        <img src="${src}" onerror="handleImgFallback(this)" alt="عمل مركّب ${i + 1}" loading="lazy" decoding="async" class="zoom-img w-full h-80 object-cover">
                         <span class="absolute bottom-3 right-3 px-3 py-1 rounded-full bg-black/55 backdrop-blur text-white text-[11px] font-bold">
                             #${i + 1}
                         </span>
@@ -1209,7 +1228,7 @@
                 return `
                 <div class="product-card soft-card rounded-2xl overflow-hidden flex flex-col">
                     <div onclick="openGalleryView(${p.id})" class="relative h-52 bg-cream-50 p-3 flex items-center justify-center border-b border-cream-200 cursor-pointer overflow-hidden">
-                        <img src="${p.img}" onerror="handleImgFallback(this)" alt="${p.name}" class="zoom-img max-h-full max-w-full object-contain">
+                        <img src="${p.img}" onerror="handleImgFallback(this)" alt="${p.name}" loading="lazy" decoding="async" class="zoom-img max-h-full max-w-full object-contain">
                         ${p.gallery ? `<span class="absolute top-2 left-2 text-[10px] font-bold bg-wood-800/85 text-white px-2.5 py-0.5 rounded-full">${p.gallery.length} صورة</span>` : ''}
                         <span class="product-overlay-btn absolute bottom-2.5 left-1/2 -translate-x-1/2 whitespace-nowrap px-4 py-1.5 rounded-full bg-wood-900/90 text-white text-xs font-bold shadow">مشاهدة التفاصيل</span>
                     </div>
@@ -1258,7 +1277,7 @@
                 return `
                 <div class="flex flex-wrap items-center justify-between gap-3 p-3 rounded-2xl bg-cream-50 border border-cream-200">
                     <div class="flex items-center gap-3">
-                        <img src="${p.img}" onerror="handleImgFallback(this)" class="w-14 h-14 object-contain rounded-xl bg-white p-1 border border-cream-200">
+                        <img src="${p.img}" onerror="handleImgFallback(this)" loading="lazy" decoding="async" class="w-14 h-14 object-contain rounded-xl bg-white p-1 border border-cream-200">
                         <div>
                             <div class="font-extrabold text-sm text-wood-900">${p.name}</div>
                             <div class="text-xs text-sage-700 font-bold">
@@ -1308,7 +1327,7 @@
 
             document.getElementById("gv-grid").innerHTML = images.map((src, i) => `
                 <div class="soft-card rounded-2xl p-3 cursor-zoom-in overflow-hidden" onclick="openLightboxFromEl(this.querySelector('img'))">
-                    <img src="${src}" onerror="handleImgFallback(this)" alt="${p.name} - ${i + 1}" class="zoom-img w-full h-auto max-h-[650px] object-contain mx-auto rounded-xl bg-cream-50">
+                    <img src="${src}" onerror="handleImgFallback(this)" alt="${p.name} - ${i + 1}" loading="lazy" decoding="async" class="zoom-img w-full h-auto max-h-[650px] object-contain mx-auto rounded-xl bg-cream-50">
                 </div>
             `).join("");
 
@@ -1379,6 +1398,7 @@
             if (roomSize) msg += `\n• مساحة الغرفة/الحائط: ${roomSize}`;
             if (notes) msg += `\n• ملاحظات: ${notes}`;
             window.open(waUrl(msg), "_blank");
+            clearAllPieces();
         }
 
         renderInstallations();
@@ -1395,7 +1415,7 @@
 
             const mm = gsap.matchMedia();
 
-            mm.add("(prefers-reduced-motion: no-preference)", () => {
+            mm.add("(min-width: 768px) and (prefers-reduced-motion: no-preference)", () => {
                 gsap.from(".hero-stagger", {
                     y: 32, opacity: 0, duration: 0.8, stagger: 0.11, ease: "power3.out", clearProps: "transform"
                 });
